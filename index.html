@@ -1,0 +1,3352 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Data — 1 және 2 модуль — Емтиханға дайындық</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #111827;
+    }
+    .fade-in {
+      animation: fadeIn 0.18s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-[#111827] min-h-screen antialiased selection:bg-[#2563EB] selection:text-white">
+
+  <!-- Fixed Pure White Top Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white border-b border-[#E5E7EB]">
+    <div class="max-w-[860px] mx-auto px-4 sm:px-6">
+      <!-- Top Row: Title + Module Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 py-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#111827] truncate">
+              Big Data — Емтиханға дайындық
+            </h1>
+            <p id="headerSubtitle" class="text-[11px] font-medium text-[#4B5563] truncate">
+              1-модуль: Big Data & Analytics • 50 сұрақ
+            </p>
+          </div>
+        </div>
+
+        <!-- Module Switcher Segmented Control -->
+        <div class="inline-flex items-center p-1 rounded-xl border border-[#E5E7EB] bg-white gap-1 shrink-0" role="tablist" aria-label="Модульді таңдау">
+          <button type="button" data-module="1" onclick="requestSwitchModule('1')"
+            class="module-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap">
+            1-модуль (50)
+          </button>
+          <button type="button" data-module="2" onclick="requestSwitchModule('2')"
+            class="module-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap">
+            2-модуль (50)
+          </button>
+          <button type="button" data-module="both" onclick="requestSwitchModule('both')"
+            class="module-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap">
+            Екеуі (100)
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav class="flex items-center justify-between gap-2 pb-2 overflow-x-auto no-scrollbar" aria-label="Негізгі бөлімдер">
+        <div class="flex items-center gap-1">
+          <button data-tab="practice" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+            </svg>
+            <span>Дайындық</span>
+          </button>
+
+          <button data-tab="exam" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Емтихан</span>
+          </button>
+
+          <button data-tab="mistakes" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            <span>Қатемен жұмыс</span>
+            <span id="mistakesNavBadge" class="hidden ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#DC2626] text-white leading-none">0</span>
+          </button>
+
+          <button data-tab="bank" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+            <span>Сұрақтар базасы</span>
+          </button>
+        </div>
+
+        <span class="text-[11px] font-medium text-[#4B5563] hidden lg:inline shrink-0">
+          Пернетақта: 1–8, Enter, ←/→
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[860px] mx-auto px-4 sm:px-6 pt-32 sm:pt-32 pb-16">
+    <div id="appRoot" class="fade-in"></div>
+  </main>
+
+  <!-- Pure White Confirmation Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/25 p-4">
+    <div class="bg-white border border-[#E5E7EB] rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+      <h3 id="modalTitle" class="text-lg font-bold text-[#111827] mb-2"></h3>
+      <p id="modalMessage" class="text-sm text-[#4B5563] mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-[#111827] bg-white border border-[#E5E7EB] hover:bg-gray-50 transition-colors">
+          Бас тарту
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+          Растау
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E5E7EB] text-[#111827] text-sm font-semibold shadow-lg">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 100-QUESTION DATASET (MODULE 1: 50 + MODULE 2: 50)
+    // =========================================================================
+    const ALL_QUESTIONS = [
+  {
+    "uid": "m1_1",
+    "module": 1,
+    "num": 1,
+    "type": 1,
+    "q": "When are Big Data approaches especially useful?",
+    "correct": [
+      "When traditional tools cannot adequately meet the data's processing, storage, or analysis requirements."
+    ],
+    "wrong": [
+      "When a dataset has more than ten rows, regardless of processing needs.",
+      "When all records originate from one small and consistently formatted source.",
+      "When a dataset contains only image files and no other formats.",
+      "When a spreadsheet includes text but can be processed normally."
+    ]
+  },
+  {
+    "uid": "m1_2",
+    "module": 1,
+    "num": 2,
+    "type": 1,
+    "q": "What is the main purpose of data analysis?",
+    "correct": [
+      "To examine data for patterns and insights that support decisions."
+    ],
+    "wrong": [
+      "To archive collected records without investigating patterns or relationships in them.",
+      "To predict every future event with certainty from historical observations.",
+      "To replace business questions with storage and file-management procedures.",
+      "To make all records identical before exploring meaningful differences."
+    ]
+  },
+  {
+    "uid": "m1_3",
+    "module": 1,
+    "num": 3,
+    "type": 1,
+    "q": "How does data analytics differ from data analysis?",
+    "correct": [
+      "Data analytics covers a broader data lifecycle that includes data analysis."
+    ],
+    "wrong": [
+      "Data analytics refers only to visualization, while analysis covers every other task.",
+      "Data analysis always includes governance, while analytics excludes any governance work.",
+      "Data analytics consists only of gathering records before analysis begins.",
+      "Data analysis and data analytics describe two completely unrelated disciplines."
+    ]
+  },
+  {
+    "uid": "m1_4",
+    "module": 1,
+    "num": 4,
+    "type": 1,
+    "q": "Which question is answered by descriptive analytics?",
+    "correct": [
+      "How many products were sold last month?"
+    ],
+    "wrong": [
+      "Why did customers stop buying the product?",
+      "How many products will be sold next month?",
+      "Which action should increase future sales most?",
+      "Which future price should the company choose?"
+    ]
+  },
+  {
+    "uid": "m1_5",
+    "module": 1,
+    "num": 5,
+    "type": 1,
+    "q": "Which question is answered by diagnostic analytics?",
+    "correct": [
+      "Why did sales decrease last month?"
+    ],
+    "wrong": [
+      "What was the total sales figure last month?",
+      "How many units are likely to sell next year?",
+      "Which delivery route should be selected tomorrow?",
+      "What price should be set to maximize future profit?"
+    ]
+  },
+  {
+    "uid": "m1_6",
+    "module": 1,
+    "num": 6,
+    "type": 1,
+    "q": "Which task is an example of predictive analytics?",
+    "correct": [
+      "Estimating which customers are likely to leave next month."
+    ],
+    "wrong": [
+      "Listing the number of customers who left last month.",
+      "Displaying yesterday's sales total.",
+      "Explaining the causes of last year's sales decline.",
+      "Recommending the best action to prevent customer loss."
+    ]
+  },
+  {
+    "uid": "m1_7",
+    "module": 1,
+    "num": 7,
+    "type": 1,
+    "q": "What is a main purpose of business intelligence?",
+    "correct": [
+      "To use enterprise data to understand and improve business performance."
+    ],
+    "wrong": [
+      "To replace customer information with images instead of analyzing business records.",
+      "To gather enterprise records without relating them to operational decisions.",
+      "To prevent managers from accessing dashboards and performance reports.",
+      "To keep departmental performance measures unrelated and impossible to compare."
+    ]
+  },
+  {
+    "uid": "m1_8",
+    "module": 1,
+    "num": 8,
+    "type": 1,
+    "q": "What is a key performance indicator or KPI?",
+    "correct": [
+      "A measurable indicator linked to a business goal."
+    ],
+    "wrong": [
+      "A numerical measurement used only to describe a computer's storage capacity.",
+      "A statistical procedure that automatically removes unusual values from data.",
+      "A technical metric that must be unrelated to organizational objectives.",
+      "A measurement used only for tracking the number of available datasets."
+    ]
+  },
+  {
+    "uid": "m1_9",
+    "module": 1,
+    "num": 9,
+    "type": 1,
+    "q": "Which list contains the Five Vs described?",
+    "correct": [
+      "Volume, velocity, variety, veracity, and value."
+    ],
+    "wrong": [
+      "Volume, version, visibility, voltage, and value.",
+      "Velocity, validity, vision, voting, and version.",
+      "Variety, volume, virtualization, voice, and video.",
+      "Value, veracity, vocabulary, voltage, and vision."
+    ]
+  },
+  {
+    "uid": "m1_10",
+    "module": 1,
+    "num": 10,
+    "type": 1,
+    "q": "A business stores billions of transaction records. Which Big Data characteristic is most directly illustrated?",
+    "correct": [
+      "Volume."
+    ],
+    "wrong": [
+      "Velocity.",
+      "Variety.",
+      "Veracity.",
+      "Value."
+    ]
+  },
+  {
+    "uid": "m1_11",
+    "module": 1,
+    "num": 11,
+    "type": 1,
+    "q": "Sensors send new readings every second and require rapid processing. Which characteristic is most directly illustrated?",
+    "correct": [
+      "Velocity."
+    ],
+    "wrong": [
+      "Veracity.",
+      "Variety.",
+      "Value.",
+      "Volume alone, regardless of arrival speed."
+    ]
+  },
+  {
+    "uid": "m1_12",
+    "module": 1,
+    "num": 12,
+    "type": 1,
+    "q": "A company combines database tables, images, audio, and JSON files. Which characteristic is most directly illustrated?",
+    "correct": [
+      "Variety."
+    ],
+    "wrong": [
+      "Velocity.",
+      "Veracity.",
+      "Value.",
+      "Volume alone, regardless of format."
+    ]
+  },
+  {
+    "uid": "m1_13",
+    "module": 1,
+    "num": 13,
+    "type": 1,
+    "q": "Which Big Data characteristic concerns the quality and trustworthiness of data?",
+    "correct": [
+      "Veracity."
+    ],
+    "wrong": [
+      "Velocity.",
+      "Volume.",
+      "Variety.",
+      "Value."
+    ]
+  },
+  {
+    "uid": "m1_14",
+    "module": 1,
+    "num": 14,
+    "type": 1,
+    "q": "Which is a clear example of unstructured data?",
+    "correct": [
+      "An audio recording of a conversation."
+    ],
+    "wrong": [
+      "A relational database table containing product identifiers and their listed prices.",
+      "A structured spreadsheet containing student identifiers and numerical age values.",
+      "A fixed-schema database table listing invoice numbers and payment amounts.",
+      "A structured sales table containing dates, store identifiers, and revenue totals."
+    ]
+  },
+  {
+    "uid": "m1_15",
+    "module": 1,
+    "num": 15,
+    "type": 1,
+    "q": "Which pair is commonly used to represent semi-structured data?",
+    "correct": [
+      "XML and JSON."
+    ],
+    "wrong": [
+      "MP3 and WAV files that primarily store recorded audio waveforms.",
+      "JPEG and PNG files that primarily store digital photographs.",
+      "MP4 and AVI files that primarily store video recordings.",
+      "Printed diagrams and drawings without a consistent machine-readable record structure."
+    ]
+  },
+  {
+    "uid": "m1_16",
+    "module": 1,
+    "num": 16,
+    "type": 1,
+    "q": "Which item is metadata for a digital photograph?",
+    "correct": [
+      "Its file size and image resolution."
+    ],
+    "wrong": [
+      "The objects and people actually depicted within the photograph itself.",
+      "The balance recorded in an unrelated customer's banking account.",
+      "A predicted outcome generated from an unrelated business dataset.",
+      "The monthly sales total reported by an unrelated retail store."
+    ]
+  },
+  {
+    "uid": "m1_17",
+    "module": 1,
+    "num": 17,
+    "type": 1,
+    "q": "In the ETI case study, which problem contributed to declining profitability?",
+    "correct": [
+      "Increasing fraudulent claims and the payments associated with them."
+    ],
+    "wrong": [
+      "Insurance claims were entirely absent, leaving the company without any payments.",
+      "All policyholders stopped communicating through digital customer-service channels.",
+      "The company lacked every operational system needed to record insurance claims.",
+      "All insurance policies matched customer needs and eliminated potential financial losses."
+    ]
+  },
+  {
+    "uid": "m1_18",
+    "module": 1,
+    "num": 18,
+    "type": 1,
+    "q": "Why is data collection a critical step in an analytics project?",
+    "correct": [
+      "The quality and quantity of collected data affect the reliability of later analysis."
+    ],
+    "wrong": [
+      "Collecting more records guarantees that all later statistical conclusions are correct.",
+      "Data quality becomes relevant only after an analytical model is deployed.",
+      "Every data source provides equally complete, consistent, and error-free records.",
+      "Increasing dataset size automatically eliminates all sources of selection bias."
+    ]
+  },
+  {
+    "uid": "m1_19",
+    "module": 1,
+    "num": 19,
+    "type": 1,
+    "q": "Which situation illustrates inconsistent formatting?",
+    "correct": [
+      "The same category is entered as Male, male, and MALE."
+    ],
+    "wrong": [
+      "Different students have different ages that are valid for their own records.",
+      "A dataset includes names and scores stored in separate, appropriate columns.",
+      "Two products have different prices because their actual costs are different.",
+      "Two cities have different population totals because their populations differ."
+    ]
+  },
+  {
+    "uid": "m1_20",
+    "module": 1,
+    "num": 20,
+    "type": 1,
+    "q": "A random device fault loses readings independently of all measured and unmeasured values. Which missingness type does this illustrate?",
+    "correct": [
+      "Missing Completely at Random or MCAR."
+    ],
+    "wrong": [
+      "It depends on a recorded variable, such as the participant's age.",
+      "It depends on the unobserved value, such as undisclosed income.",
+      "It occurs because the dataset contains duplicated complete records.",
+      "Missingness results from using different measurement units across source files."
+    ]
+  },
+  {
+    "uid": "m1_21",
+    "module": 1,
+    "num": 21,
+    "type": 2,
+    "q": "Select TWO correct statements about MAR missingness.",
+    "correct": [
+      "Missingness can depend on observed variables such as age.",
+      "After accounting for observed variables, missingness does not depend on the missing value itself."
+    ],
+    "wrong": [
+      "It must be independent of every variable recorded in the dataset.",
+      "Missingness becomes MAR whenever the missing values are replaced with averages.",
+      "Missingness under MAR depends only on the unobserved value after adjustment.",
+      "Missingness is MAR only when every record has the same missing fields."
+    ]
+  },
+  {
+    "uid": "m1_22",
+    "module": 1,
+    "num": 22,
+    "type": 2,
+    "q": "Select TWO correct statements about MNAR missingness.",
+    "correct": [
+      "The probability of missingness may depend on the unobserved value itself.",
+      "People with higher incomes withholding income information because of their income is an example."
+    ],
+    "wrong": [
+      "It must be independent of both observed and unobserved values.",
+      "It is MNAR only when the missing entries are randomly distributed.",
+      "Missingness under MNAR can always be explained entirely by recorded variables.",
+      "Missingness becomes MNAR whenever a column contains duplicate observations."
+    ]
+  },
+  {
+    "uid": "m1_23",
+    "module": 1,
+    "num": 23,
+    "type": 2,
+    "q": "Select TWO potential disadvantages of deleting rows containing missing values.",
+    "correct": [
+      "Useful observations may be lost.",
+      "The remaining dataset may become biased."
+    ],
+    "wrong": [
+      "Removing incomplete rows always increases the total number of usable observations.",
+      "Deleting incomplete rows ensures the remaining sample represents every population group.",
+      "Removing incomplete rows automatically corrects measurement errors in complete records.",
+      "Deleting incomplete rows guarantees that no missing values remain in other datasets."
+    ]
+  },
+  {
+    "uid": "m1_24",
+    "module": 1,
+    "num": 24,
+    "type": 2,
+    "q": "Select TWO correct statements about data imputation.",
+    "correct": [
+      "Imputation fills missing entries with estimated or selected values.",
+      "Median imputation is one possible method for missing numerical values."
+    ],
+    "wrong": [
+      "It replaces every observed value with a value predicted by a model.",
+      "It always removes rows that contain at least one missing entry.",
+      "It guarantees that every estimated replacement equals the unknown true value.",
+      "Imputation can only be performed on text columns, not numerical columns."
+    ]
+  },
+  {
+    "uid": "m1_25",
+    "module": 1,
+    "num": 25,
+    "type": 2,
+    "q": "Select TWO correct statements about the median in imputation.",
+    "correct": [
+      "The median is generally less affected by extreme values than the mean.",
+      "The median can be used to fill missing numerical entries."
+    ],
+    "wrong": [
+      "The median is always equal to the arithmetic mean of observed values.",
+      "The median is calculated by selecting the largest value in the column.",
+      "Median imputation requires replacing all nonmissing values with the same number.",
+      "The median is more sensitive to extreme values than the arithmetic mean."
+    ]
+  },
+  {
+    "uid": "m1_26",
+    "module": 1,
+    "num": 26,
+    "type": 2,
+    "q": "Select TWO correct statements about k-nearest neighbors imputation.",
+    "correct": [
+      "It uses similar records to estimate missing values.",
+      "It compares available attributes to identify neighboring records."
+    ],
+    "wrong": [
+      "It always fills missing entries with zero, regardless of nearby records.",
+      "It identifies neighbors using only the original row numbers.",
+      "It selects the most distant records rather than the nearest records.",
+      "KNN imputation can estimate values without considering any observed attributes."
+    ]
+  },
+  {
+    "uid": "m1_27",
+    "module": 1,
+    "num": 27,
+    "type": 2,
+    "q": "Select TWO correct statements about noise in measured data.",
+    "correct": [
+      "Noise may involve random errors or fluctuations.",
+      "Noise can obscure meaningful patterns in observations."
+    ],
+    "wrong": [
+      "Noise always represents a meaningful change in the phenomenon being measured.",
+      "Noise occurs only when a dataset contains textual rather than numerical columns.",
+      "Noise is defined as the number of observations stored in each dataset.",
+      "Noise is always removed perfectly by replacing missing values with zeros."
+    ]
+  },
+  {
+    "uid": "m1_28",
+    "module": 1,
+    "num": 28,
+    "type": 2,
+    "q": "Select TWO correct statements about outliers.",
+    "correct": [
+      "Outliers may be genuine unusual observations.",
+      "Outliers should be investigated before deciding to remove or modify them."
+    ],
+    "wrong": [
+      "Every outlier is necessarily an error and must be deleted before analysis.",
+      "Outliers can only occur in categorical columns and never in numerical measurements.",
+      "Outliers have no possible effect on means, standard deviations, or fitted models.",
+      "All observations beyond an outlier fence are automatically fraudulent records."
+    ]
+  },
+  {
+    "uid": "m1_29",
+    "module": 1,
+    "num": 29,
+    "type": 2,
+    "q": "Select TWO correct statements about smoothing by binning.",
+    "correct": [
+      "Binning can reduce local fluctuations in numerical data.",
+      "Values in a bin can be replaced by the bin mean."
+    ],
+    "wrong": [
+      "Mean smoothing preserves each original value exactly within every numerical bin.",
+      "Binning removes fluctuations by converting all numerical values into text labels.",
+      "Mean smoothing replaces each bin's values with the overall dataset maximum.",
+      "Binning guarantees that the smoothed dataset contains no genuine outliers."
+    ]
+  },
+  {
+    "uid": "m1_30",
+    "module": 1,
+    "num": 30,
+    "type": 2,
+    "q": "Select TWO correct statements about equal-depth and equal-width binning.",
+    "correct": [
+      "Equal-depth bins aim for similar numbers of records.",
+      "Equal-width bins cover equal numerical intervals."
+    ],
+    "wrong": [
+      "Equal-depth bins always span numerical intervals of exactly the same width.",
+      "Equal-width bins must contain exactly the same number of observations each.",
+      "Equal-depth binning requires every observation to have a distinct numerical value.",
+      "Equal-width binning divides records by alphabetical order instead of value ranges."
+    ]
+  },
+  {
+    "uid": "m1_31",
+    "module": 1,
+    "num": 31,
+    "type": 2,
+    "q": "For the bin [2, 4, 9], select TWO correct statements about smoothing by its mean.",
+    "correct": [
+      "The bin mean is 5.",
+      "After mean smoothing, the values become 5, 5, 5."
+    ],
+    "wrong": [
+      "The bin mean is 4 because the middle observation is the median.",
+      "After mean smoothing, the bin becomes 2, 2, 2 using its minimum.",
+      "After mean smoothing, the bin becomes 9, 9, 9 using its maximum.",
+      "The bin mean is 15 because the three observations sum to 15."
+    ]
+  },
+  {
+    "uid": "m1_32",
+    "module": 1,
+    "num": 32,
+    "type": 2,
+    "q": "Given Q1 = 10 and Q3 = 18, select TWO correct statements about the upper outlier fence.",
+    "correct": [
+      "The interquartile range (IQR) is 8.",
+      "The upper fence Q3 + 1.5 × IQR is 30."
+    ],
+    "wrong": [
+      "The IQR is 28 because it is calculated by adding Q1 and Q3.",
+      "The upper fence is 18 because it is always equal to Q3.",
+      "The upper fence is 22 because it uses half the interquartile range.",
+      "The IQR is 1.8 because it is calculated by dividing Q3 by Q1."
+    ]
+  },
+  {
+    "uid": "m1_33",
+    "module": 1,
+    "num": 33,
+    "type": 2,
+    "q": "Select TWO correct statements about data integration.",
+    "correct": [
+      "It combines information from multiple sources.",
+      "It aims to create a coherent view of the combined data."
+    ],
+    "wrong": [
+      "It requires keeping all source datasets isolated from one another permanently.",
+      "It automatically removes every conflict without any validation or transformation.",
+      "Integration is defined as replacing all source records with a single average.",
+      "Integration requires converting every source into an image before combining data."
+    ]
+  },
+  {
+    "uid": "m1_34",
+    "module": 1,
+    "num": 34,
+    "type": 2,
+    "q": "Select TWO correct statements about entity resolution.",
+    "correct": [
+      "It identifies records referring to the same real-world entity.",
+      "It can help match customer records across different data sources."
+    ],
+    "wrong": [
+      "It identifies matches using only the length of each record's filename.",
+      "Entity resolution assumes all records with identical grades represent the same person.",
+      "It always merges records whenever any one field has the same value.",
+      "Entity resolution focuses on ranking charts rather than matching real-world identities."
+    ]
+  },
+  {
+    "uid": "m1_35",
+    "module": 1,
+    "num": 35,
+    "type": 2,
+    "q": "Select TWO correct statements about duplicate student records.",
+    "correct": [
+      "Identical grades alone do not prove that two records belong to the same student.",
+      "Student IDs can help determine whether apparently matching records are duplicates."
+    ],
+    "wrong": [
+      "Two students with identical grades must always be the same individual.",
+      "Matching course marks prove that one of the two records is incorrect.",
+      "Student identifiers are irrelevant when deciding whether two records describe one person.",
+      "All students sharing the same grade pattern should be merged automatically."
+    ]
+  },
+  {
+    "uid": "m1_36",
+    "module": 1,
+    "num": 36,
+    "type": 3,
+    "q": "Select THREE correct statements about comparing distances stored in miles and kilometers.",
+    "correct": [
+      "Units should be standardized before comparing distances.",
+      "A conversion factor can express both values in the same unit.",
+      "Numerically different values can represent the same physical distance."
+    ],
+    "wrong": [
+      "Distances can be compared directly whenever their numerical values are both positive.",
+      "A larger numerical distance always means a longer distance regardless of units.",
+      "Values recorded in miles should be discarded whenever kilometers are also available.",
+      "Different measurement units prove that the records refer to different locations.",
+      "Unit conversion is unnecessary when both measurements are stored as decimals."
+    ]
+  },
+  {
+    "uid": "m1_37",
+    "module": 1,
+    "num": 37,
+    "type": 3,
+    "q": "Select THREE correct statements about reading a CSV file using Pandas.",
+    "correct": [
+      "pd.read_csv(\"Dataset.csv\") loads a CSV file into a DataFrame.",
+      "Pandas is commonly imported using import pandas as pd.",
+      "The file path passed to read_csv identifies the CSV to load."
+    ],
+    "wrong": [
+      "pd.to_csv('Dataset.csv') is the usual command for importing CSV data.",
+      "pd.read_excel('Dataset.csv') is required whenever a file has a CSV extension.",
+      "pd.read_csv automatically corrects every invalid or missing field during import.",
+      "pd.head('Dataset.csv') reads a CSV file and returns a complete DataFrame.",
+      "The read_csv function trains a machine-learning model while importing the file."
+    ]
+  },
+  {
+    "uid": "m1_38",
+    "module": 1,
+    "num": 38,
+    "type": 3,
+    "q": "Select THREE correct statements about counting missing values in Pandas.",
+    "correct": [
+      "df.isna().sum() counts missing entries by column.",
+      "df.isnull().sum() can perform the same count.",
+      "The resulting counts help identify columns with missing data."
+    ],
+    "wrong": [
+      "df.shape returns the missing-value count for each individual DataFrame column.",
+      "df.head() counts all missing cells rather than displaying the first rows.",
+      "df.columns reports the number of missing values stored in each column.",
+      "df.isna().sum() removes missing records from the original DataFrame automatically.",
+      "df.isnull().sum() replaces all missing values with the column mean automatically."
+    ]
+  },
+  {
+    "uid": "m1_39",
+    "module": 1,
+    "num": 39,
+    "type": 3,
+    "q": "Select THREE correct statements about df.drop_duplicates().",
+    "correct": [
+      "By default it removes repeated complete rows.",
+      "By default it keeps the first occurrence of a duplicate row.",
+      "It can reduce redundant records in a DataFrame."
+    ],
+    "wrong": [
+      "drop_duplicates removes any rows sharing just one column value.",
+      "drop_duplicates keeps only repeated rows and removes unique records.",
+      "By default, drop_duplicates removes every column that contains a missing value.",
+      "By default, drop_duplicates retains the last occurrence of each repeated row.",
+      "By default, drop_duplicates changes repeated values into the column median."
+    ]
+  },
+  {
+    "uid": "m1_40",
+    "module": 1,
+    "num": 40,
+    "type": 3,
+    "q": "Select THREE correct statements about df[\"country\"].str.strip().",
+    "correct": [
+      "It removes leading whitespace in string values.",
+      "It removes trailing whitespace in string values.",
+      "It can help standardize country names with accidental surrounding spaces."
+    ],
+    "wrong": [
+      "it removes all spaces between words within every country name.",
+      "it converts country names into standardized three-letter country codes.",
+      "str.strip() changes all country names into uppercase letters by default.",
+      "str.strip() automatically translates country names written in different languages.",
+      "str.strip() removes every row whose country value contains any whitespace."
+    ]
+  },
+  {
+    "uid": "m1_41",
+    "module": 1,
+    "num": 41,
+    "type": 3,
+    "q": "Select THREE correct statements about value_counts(dropna=False).",
+    "correct": [
+      "It counts occurrences of distinct values.",
+      "It includes missing values in the counts.",
+      "It can be used to inspect the frequency of categories in a column."
+    ],
+    "wrong": [
+      "Setting dropna=False excludes missing values from the frequency table.",
+      "value_counts returns only the categories that occur exactly one time.",
+      "it replaces every missing category with the most frequent category.",
+      "value_counts converts every text category into a continuous numerical measurement.",
+      "value_counts automatically removes duplicate records before computing frequencies."
+    ]
+  },
+  {
+    "uid": "m1_42",
+    "module": 1,
+    "num": 42,
+    "type": 3,
+    "q": "Select THREE correct statements about pd.to_numeric(errors=\"coerce\").",
+    "correct": [
+      "Unparseable strings can become NaN.",
+      "Valid numeric strings can be converted into numbers.",
+      "It is useful when cleaning a column containing mixed numeric and invalid text."
+    ],
+    "wrong": [
+      "Unparseable text is always converted to numerical zero.",
+      "Invalid text is replaced by the column's mean automatically.",
+      "With errors='coerce', all numeric strings remain unchanged as text values.",
+      "With errors='coerce', the entire DataFrame is deleted if conversion fails.",
+      "With errors='coerce', invalid text is converted into its character count."
+    ]
+  },
+  {
+    "uid": "m1_43",
+    "module": 1,
+    "num": 43,
+    "type": 3,
+    "q": "Select THREE correct statements about marking math scores outside 0–100 as missing.",
+    "correct": [
+      "A score of 125 falls outside the allowed range.",
+      "The score 125 can be replaced with pd.NA for later treatment.",
+      "Checking valid score ranges can reveal invalid data entries."
+    ],
+    "wrong": [
+      "A score of 125 is valid because it is greater than the minimum of zero.",
+      "A score of 125 is automatically reduced to 100 without an explicit rule.",
+      "A score of 125 is automatically replaced with the average class score.",
+      "Marking a score invalid necessarily deletes the student's entire record.",
+      "Scores outside 0–100 must be retained unchanged to preserve every original entry."
+    ]
+  },
+  {
+    "uid": "m1_44",
+    "module": 1,
+    "num": 44,
+    "type": 3,
+    "q": "Select THREE correct statements about filling missing ages with the median.",
+    "correct": [
+      "fillna can replace missing ages with a chosen value.",
+      "df[\"age\"].median() computes the median of available numerical ages.",
+      "Using the median can be more robust to extreme ages than using the mean."
+    ],
+    "wrong": [
+      "Median imputation replaces every observed age with zero before filling blanks.",
+      "The median is calculated from the largest age in the dataset alone.",
+      "Using fillna with a median automatically deletes rows with known ages.",
+      "Median imputation always produces the exact original value of a missing age.",
+      "The median is more affected by extreme ages than the arithmetic mean."
+    ]
+  },
+  {
+    "uid": "m1_45",
+    "module": 1,
+    "num": 45,
+    "type": 3,
+    "q": "Select THREE correct statements about pd.to_datetime(errors=\"coerce\").",
+    "correct": [
+      "Invalid date strings are converted to NaT.",
+      "Valid date strings are converted to datetime values.",
+      "Invalid dates can be handled without raising parsing errors."
+    ],
+    "wrong": [
+      "Invalid date strings are replaced with today's date.",
+      "Valid date strings are converted into text values.",
+      "Invalid dates are replaced with the earliest valid date.",
+      "Missing date values are replaced with the latest valid date.",
+      "Invalid date strings are automatically converted to zero."
+    ]
+  },
+  {
+    "uid": "m1_46",
+    "module": 1,
+    "num": 46,
+    "type": 3,
+    "q": "Select THREE correct statements about df.to_csv(\"students_cleaned.csv\", index=False).",
+    "correct": [
+      "It writes a DataFrame to a CSV file.",
+      "index=False prevents the DataFrame index from being written as an extra CSV column.",
+      "The specified filename is students_cleaned.csv."
+    ],
+    "wrong": [
+      "index=False prevents all column headers from being written to the CSV file.",
+      "index=False saves only the first row of the DataFrame to the file.",
+      "index=False prevents the output CSV file from being created on disk.",
+      "index=False automatically removes duplicate rows before saving the CSV file.",
+      "index=False converts every missing value to the text 'Unknown' before export."
+    ]
+  },
+  {
+    "uid": "m1_47",
+    "module": 1,
+    "num": 47,
+    "type": 3,
+    "q": "Select THREE correct statements about df[\"country\"].str.title().",
+    "correct": [
+      "It converts words to title case.",
+      "It can turn \"pakistan\" into \"Pakistan\".",
+      "It helps standardize capitalization in country names."
+    ],
+    "wrong": [
+      "It translates country names from other languages into English automatically.",
+      "It replaces every missing country value with the most common country.",
+      "str.title() removes the country column after standardizing its text values.",
+      "str.title() sorts the DataFrame rows by the population of each country.",
+      "str.title() converts all letters in country names to uppercase characters."
+    ]
+  },
+  {
+    "uid": "m1_48",
+    "module": 1,
+    "num": 48,
+    "type": 3,
+    "q": "Select THREE correct statements about filling missing department values with \"Unknown\".",
+    "correct": [
+      "It retains rows that have missing department information.",
+      "It explicitly indicates that a department is unspecified.",
+      "It replaces missing entries with the text \"Unknown\"."
+    ],
+    "wrong": [
+      "it reveals the true department of every missing entry.",
+      "it removes all rows that originally lacked department values.",
+      "It replaces every known department with the same text.",
+      "Filling with 'Unknown' guarantees that no other column contains missing values.",
+      "Filling with 'Unknown' changes all department names into numeric category codes."
+    ]
+  },
+  {
+    "uid": "m1_49",
+    "module": 1,
+    "num": 49,
+    "type": 3,
+    "q": "Select THREE correct statements about checking whether an email contains \"@\".",
+    "correct": [
+      "An email containing \"@\" can still be invalid.",
+      "The presence of \"@\" alone does not prove a mailbox exists.",
+      "A complete email validation procedure needs additional checks."
+    ],
+    "wrong": [
+      "Any email containing an '@' symbol is guaranteed to be correctly formatted.",
+      "Checking for '@' verifies that the email account is active and accessible.",
+      "Checking for '@' confirms the identity of the person owning the address.",
+      "Valid email addresses never contain the '@' symbol in their text.",
+      "Checking for '@' guarantees that the address has a valid domain name."
+    ]
+  },
+  {
+    "uid": "m1_50",
+    "module": 1,
+    "num": 50,
+    "type": 3,
+    "q": "Select THREE correct statements about data provenance.",
+    "correct": [
+      "Data provenance describes where data originated.",
+      "It can record transformations applied to data.",
+      "It helps users trace how a dataset was produced."
+    ],
+    "wrong": [
+      "Data provenance records only the total number of rows in a dataset.",
+      "It is limited to the names of columns in a table.",
+      "Data provenance measures only the accuracy of a predictive model.",
+      "It identifies only the chart types produced during analysis.",
+      "It automatically verifies that every original record is correct."
+    ]
+  },
+  {
+    "uid": "m2_1",
+    "module": 2,
+    "num": 1,
+    "type": 1,
+    "q": "Which preprocessing operation divides a text document into individual words or tokens?",
+    "correct": [
+      "Tokenization"
+    ],
+    "wrong": [
+      "Lemmatization",
+      "Vector normalization",
+      "Stemming",
+      "Document clustering"
+    ]
+  },
+  {
+    "uid": "m2_2",
+    "module": 2,
+    "num": 2,
+    "type": 1,
+    "q": "A review contains the sentence “The products were delivered quickly.” Which operation reduces “delivered” to a base form such as “deliver” using vocabulary and grammatical context?",
+    "correct": [
+      "Lemmatization"
+    ],
+    "wrong": [
+      "One-hot encoding",
+      "Binning",
+      "Stopword removal",
+      "Tokenization"
+    ]
+  },
+  {
+    "uid": "m2_3",
+    "module": 2,
+    "num": 3,
+    "type": 1,
+    "q": "Using the vocabulary [data, mining, big, analytics], what is the Bag-of-Words vector for “big data mining data”?",
+    "correct": [
+      "[2, 1, 1, 0]"
+    ],
+    "wrong": [
+      "[1, 1, 2, 0]",
+      "[1, 1, 1, 0]",
+      "[1, 2, 1, 0]",
+      "[2, 1, 0, 1]"
+    ]
+  },
+  {
+    "uid": "m2_4",
+    "module": 2,
+    "num": 4,
+    "type": 1,
+    "q": "A term occurs in 10 documents out of 1,000. Using IDF = log10(N/DF), what is its IDF?",
+    "correct": [
+      "2"
+    ],
+    "wrong": [
+      "1",
+      "3",
+      "0.01",
+      "100"
+    ]
+  },
+  {
+    "uid": "m2_5",
+    "module": 2,
+    "num": 5,
+    "type": 1,
+    "q": "Which representation records whether a word occurs in a document but does not preserve its frequency or word order?",
+    "correct": [
+      "Set-of-Words"
+    ],
+    "wrong": [
+      "BERT",
+      "Bag-of-Words",
+      "TF-IDF",
+      "Word2Vec"
+    ]
+  },
+  {
+    "uid": "m2_6",
+    "module": 2,
+    "num": 6,
+    "type": 1,
+    "q": "A KNN classifier uses K = 5. Three nearest neighbors belong to Class A and two belong to Class B. What class is predicted by majority voting?",
+    "correct": [
+      "Class A"
+    ],
+    "wrong": [
+      "Class B",
+      "Both Class A and Class B equally",
+      "Undefined because K is odd",
+      "The class of the farthest neighbor"
+    ]
+  },
+  {
+    "uid": "m2_7",
+    "module": 2,
+    "num": 7,
+    "type": 1,
+    "q": "Which classifier seeks a decision boundary that maximizes the margin between classes?",
+    "correct": [
+      "Support Vector Machine"
+    ],
+    "wrong": [
+      "K-means",
+      "K-Nearest Neighbors",
+      "Naive Bayes",
+      "Logistic Regression"
+    ]
+  },
+  {
+    "uid": "m2_8",
+    "module": 2,
+    "num": 8,
+    "type": 1,
+    "q": "Which value from the URL https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=120s should be passed as the YouTube videoId?",
+    "correct": [
+      "dQw4w9WgXcQ"
+    ],
+    "wrong": [
+      "v=dQw4w9WgXcQ",
+      "watch",
+      "120s",
+      "youtube.com"
+    ]
+  },
+  {
+    "uid": "m2_9",
+    "module": 2,
+    "num": 9,
+    "type": 1,
+    "q": "Which YouTube Data API v3 method requests comment threads associated with a video?",
+    "correct": [
+      "youtube.commentThreads().list()"
+    ],
+    "wrong": [
+      "youtube.playlists().insert()",
+      "youtube.channels().list()",
+      "youtube.search().delete()",
+      "youtube.videos().insert()"
+    ]
+  },
+  {
+    "uid": "m2_10",
+    "module": 2,
+    "num": 10,
+    "type": 1,
+    "q": "What is the purpose of build(\"youtube\", \"v3\", developerKey=API_KEY) in Python?",
+    "correct": [
+      "It initializes a client for accessing YouTube Data API v3."
+    ],
+    "wrong": [
+      "It downloads every video from YouTube.",
+      "It converts comments into embeddings.",
+      "It creates a new YouTube channel.",
+      "It trains a sentiment classifier."
+    ]
+  },
+  {
+    "uid": "m2_11",
+    "module": 2,
+    "num": 11,
+    "type": 1,
+    "q": "In a YouTube API response, which field commonly contains the displayed text of a top-level comment?",
+    "correct": [
+      "textDisplay"
+    ],
+    "wrong": [
+      "viewCount",
+      "videoCategoryId",
+      "duration",
+      "subscriberCount"
+    ]
+  },
+  {
+    "uid": "m2_12",
+    "module": 2,
+    "num": 12,
+    "type": 1,
+    "q": "What does the maxResults=100 parameter request in commentThreads().list()?",
+    "correct": [
+      "Up to 100 comment threads in that response."
+    ],
+    "wrong": [
+      "100 replies for every comment thread.",
+      "100 sentiment labels.",
+      "Exactly 100 videos from the channel.",
+      "All comments without pagination."
+    ]
+  },
+  {
+    "uid": "m2_13",
+    "module": 2,
+    "num": 13,
+    "type": 1,
+    "q": "What is the main pre-training objective of BERT's masked language modeling task?",
+    "correct": [
+      "Predicting masked tokens in a sentence using bidirectional context."
+    ],
+    "wrong": [
+      "Predicting the next word using only left-to-right context.",
+      "Clustering sentences into fixed topics without labels.",
+      "Factorizing a global word-word co-occurrence count matrix.",
+      "Translating sentences from one language to another."
+    ]
+  },
+  {
+    "uid": "m2_14",
+    "module": 2,
+    "num": 14,
+    "type": 1,
+    "q": "Which statement best describes traditional GloVe embeddings?",
+    "correct": [
+      "A word generally has one static vector regardless of the sentence in which it appears."
+    ],
+    "wrong": [
+      "A word vector is generated only from its character sequence.",
+      "A word is represented by its sentiment polarity.",
+      "A word receives a new vector for every sentence context.",
+      "A word is represented using Transformer self-attention."
+    ]
+  },
+  {
+    "uid": "m2_15",
+    "module": 2,
+    "num": 15,
+    "type": 1,
+    "q": "Which neural network architecture uses convolutional filters to identify local phrase patterns in text?",
+    "correct": [
+      "CNN"
+    ],
+    "wrong": [
+      "GRU",
+      "Simple RNN",
+      "Logistic Regression",
+      "Naive Bayes"
+    ]
+  },
+  {
+    "uid": "m2_16",
+    "module": 2,
+    "num": 16,
+    "type": 1,
+    "q": "In a recurrent neural network, what is the hidden state primarily used for?",
+    "correct": [
+      "Carrying information from earlier sequence positions."
+    ],
+    "wrong": [
+      "Removing punctuation from input text.",
+      "Counting the number of classes.",
+      "Calculating the TF-IDF score.",
+      "Storing the complete vocabulary as one-hot vectors."
+    ]
+  },
+  {
+    "uid": "m2_17",
+    "module": 2,
+    "num": 17,
+    "type": 1,
+    "q": "Which two gates are central to a standard GRU cell?",
+    "correct": [
+      "Update gate and reset gate"
+    ],
+    "wrong": [
+      "Pooling gate and convolution gate",
+      "Attention gate and padding gate",
+      "Forget gate and output gate",
+      "Input gate and output gate"
+    ]
+  },
+  {
+    "uid": "m2_18",
+    "module": 2,
+    "num": 18,
+    "type": 1,
+    "q": "In a Keras Embedding(10000, 128) layer, what does 128 represent?",
+    "correct": [
+      "The dimensionality of each word vector."
+    ],
+    "wrong": [
+      "The number of training examples.",
+      "The number of convolutional filters.",
+      "The maximum number of epochs.",
+      "The number of sentiment classes."
+    ]
+  },
+  {
+    "uid": "m2_19",
+    "module": 2,
+    "num": 19,
+    "type": 1,
+    "q": "What does batch_size=32 mean in model.fit(..., batch_size=32)?",
+    "correct": [
+      "The model processes 32 training samples before each weight update."
+    ],
+    "wrong": [
+      "The model trains for exactly 32 epochs in total.",
+      "The model uses only 32 samples from the entire dataset.",
+      "Each hidden layer is restricted to 32 neurons.",
+      "Validation is performed once every 32 epochs."
+    ]
+  },
+  {
+    "uid": "m2_20",
+    "module": 2,
+    "num": 20,
+    "type": 1,
+    "q": "Which activation function is commonly used in the output layer for mutually exclusive three-class sentiment classification?",
+    "correct": [
+      "Softmax"
+    ],
+    "wrong": [
+      "Linear",
+      "ReLU",
+      "Sigmoid",
+      "Tanh"
+    ]
+  },
+  {
+    "uid": "m2_21",
+    "module": 2,
+    "num": 21,
+    "type": 2,
+    "q": "Select TWO statements that describe TF-IDF.",
+    "correct": [
+      "A term frequent in one document may receive a higher term-frequency weight.",
+      "A term found in fewer documents generally receives a higher inverse document frequency."
+    ],
+    "wrong": [
+      "IDF increases when a term appears in more documents.",
+      "Every term receives the same weight.",
+      "TF-IDF automatically produces contextual embeddings.",
+      "TF-IDF preserves complete sentence grammar."
+    ]
+  },
+  {
+    "uid": "m2_22",
+    "module": 2,
+    "num": 22,
+    "type": 2,
+    "q": "Select TWO useful text-cleaning operations for customer reviews.",
+    "correct": [
+      "Remove unnecessary URLs and punctuation when appropriate.",
+      "Normalize extra whitespace and letter case."
+    ],
+    "wrong": [
+      "Discard all non-English characters regardless of the dataset.",
+      "Delete all words longer than five characters.",
+      "Replace all reviews with their document IDs.",
+      "Remove every negation word such as “not”."
+    ]
+  },
+  {
+    "uid": "m2_23",
+    "module": 2,
+    "num": 23,
+    "type": 2,
+    "q": "A dataset contains age and annual income. How can feature scaling and the choice of K each affect KNN classification?",
+    "correct": [
+      "Feature scaling prevents larger-scale features like annual income from dominating distance calculations.",
+      "A very small K increases sensitivity to noise, while a very large K can oversmooth class boundaries."
+    ],
+    "wrong": [
+      "Feature scaling has no effect on Euclidean distance in KNN.",
+      "Larger K always guarantees 100% training and test accuracy.",
+      "KNN ignores numerical features unless they are converted to text.",
+      "Choosing K = 1 always prevents overfitting on noisy data."
+    ]
+  },
+  {
+    "uid": "m2_24",
+    "module": 2,
+    "num": 24,
+    "type": 2,
+    "q": "What does precision measure, and what does recall measure?",
+    "correct": [
+      "Precision measures the proportion of predicted positives that are actually positive.",
+      "Recall measures the proportion of actual positives that are correctly identified."
+    ],
+    "wrong": [
+      "Precision measures the proportion of all samples classified correctly.",
+      "Recall measures the proportion of predicted negatives that are actually negative.",
+      "Precision ignores false positives completely.",
+      "Recall ignores false negatives completely."
+    ]
+  },
+  {
+    "uid": "m2_25",
+    "module": 2,
+    "num": 25,
+    "type": 2,
+    "q": "Consider: response = youtube.commentThreads().list(part=\"snippet\", videoId=video_id, maxResults=100).execute(). Select TWO correct statements.",
+    "correct": [
+      "video_id identifies the video whose comment threads are requested.",
+      "maxResults requests up to 100 comment threads per response."
+    ],
+    "wrong": [
+      "execute() performs sentiment analysis.",
+      "part specifies the number of comments.",
+      "The request retrieves every available page automatically.",
+      "The response is automatically a Pandas DataFrame."
+    ]
+  },
+  {
+    "uid": "m2_26",
+    "module": 2,
+    "num": 26,
+    "type": 2,
+    "q": "Consider: comment = item[\"snippet\"][\"topLevelComment\"][\"snippet\"]. Select TWO fields that can be read from this comment snippet.",
+    "correct": [
+      "likeCount",
+      "textDisplay"
+    ],
+    "wrong": [
+      "searchRank",
+      "playlistTitle",
+      "videoDuration",
+      "channelSubscriberCount"
+    ]
+  },
+  {
+    "uid": "m2_27",
+    "module": 2,
+    "num": 27,
+    "type": 2,
+    "q": "When retrieving a large number of YouTube comments, which TWO statements explain how pagination works?",
+    "correct": [
+      "The nextPageToken indicates that additional results can be requested.",
+      "The returned token can be supplied in the pageToken parameter of the next API request."
+    ],
+    "wrong": [
+      "The API removes duplicate comments whenever a new page is requested.",
+      "Setting maxResults=100 automatically downloads every comment from the video.",
+      "Pagination is required only when downloading video thumbnails.",
+      "A page token identifies the YouTube video being analyzed."
+    ]
+  },
+  {
+    "uid": "m2_28",
+    "module": 2,
+    "num": 28,
+    "type": 2,
+    "q": "A researcher wants to represent words based on their relationships across a large text collection. Which TWO statements describe GloVe?",
+    "correct": [
+      "Word vectors are learned using global word co-occurrence statistics.",
+      "The co-occurrence matrix provides information about how often word pairs appear together."
+    ],
+    "wrong": [
+      "The model uses self-attention to understand the meaning of each word in a sentence.",
+      "Character-level n-grams are its primary representation method.",
+      "Its main training task is to predict surrounding words from a centre word.",
+      "A different vector is generated for every occurrence of the same word."
+    ]
+  },
+  {
+    "uid": "m2_29",
+    "module": 2,
+    "num": 29,
+    "type": 2,
+    "q": "A developer uses pretrained BERT embeddings for a customer-review classification project. What architecture does BERT use, and how does context affect its embeddings?",
+    "correct": [
+      "BERT uses a Transformer encoder architecture with bidirectional self-attention.",
+      "Its embeddings are contextual, meaning a word's vector changes based on surrounding words on both sides."
+    ],
+    "wrong": [
+      "BERT uses a unidirectional left-to-right recurrent network.",
+      "BERT assigns every word a single static vector regardless of context.",
+      "BERT uses only 1D convolutional layers without attention.",
+      "BERT computes word vectors strictly from global co-occurrence matrices."
+    ]
+  },
+  {
+    "uid": "m2_30",
+    "module": 2,
+    "num": 30,
+    "type": 2,
+    "q": "Consider the word \"cold\" in the following sentences: (1) The weather is cold today. (2) She caught a cold yesterday. Which TWO statements explain how ELMo represents this word?",
+    "correct": [
+      "The representation can differ because the surrounding words provide different contexts.",
+      "Its bidirectional language model considers information from both preceding and following words."
+    ],
+    "wrong": [
+      "Its representation is calculated exclusively from a global co-occurrence matrix.",
+      "Its original architecture is based on Transformer encoder layers.",
+      "The word receives an identical vector in both sentences.",
+      "ELMo can only be used for next-word prediction and not as a feature extractor."
+    ]
+  },
+  {
+    "uid": "m2_31",
+    "module": 2,
+    "num": 31,
+    "type": 2,
+    "q": "Select TWO statements that describe how BERT handles input text.",
+    "correct": [
+      "BERT uses special tokens such as [CLS] and [SEP] in its input format.",
+      "Input text is converted into token IDs using a tokenizer before being passed to the model."
+    ],
+    "wrong": [
+      "[SEP] is the name of BERT's optimizer.",
+      "[CLS] is used only as a padding token.",
+      "BERT represents every complete sentence with a single one-hot value.",
+      "BERT receives raw sentences without any tokenization."
+    ]
+  },
+  {
+    "uid": "m2_32",
+    "module": 2,
+    "num": 32,
+    "type": 2,
+    "q": "Select TWO correct statements about the GloVe training objective.",
+    "correct": [
+      "The dot product of learned word vectors and associated bias terms is trained to approximate the logarithm of word-pair co-occurrence counts.",
+      "It learns word vectors by fitting relationships between word-vector parameters and global co-occurrence statistics."
+    ],
+    "wrong": [
+      "It uses sentiment labels as the only training signal.",
+      "It trains a recurrent network to predict the next word in a sentence.",
+      "It predicts masked tokens using a Transformer encoder.",
+      "It represents each word only as a character-level n-gram count."
+    ]
+  },
+  {
+    "uid": "m2_33",
+    "module": 2,
+    "num": 33,
+    "type": 2,
+    "q": "Consider Conv1D(64, 3, activation=\"relu\"). Select TWO correct interpretations.",
+    "correct": [
+      "The convolutional layer has 64 filters.",
+      "The kernel size is three sequence positions."
+    ],
+    "wrong": [
+      "The layer outputs exactly three sentiment classes.",
+      "The kernel covers 64 tokens at once.",
+      "The layer has 64 recurrent units.",
+      "The layer performs word tokenization."
+    ]
+  },
+  {
+    "uid": "m2_34",
+    "module": 2,
+    "num": 34,
+    "type": 2,
+    "q": "What are two characteristics of a GRU?",
+    "correct": [
+      "It uses update and reset gates to regulate information flow and mitigate vanishing gradients.",
+      "It has fewer parameters than an LSTM because it does not maintain a separate cell state."
+    ],
+    "wrong": [
+      "It uses three separate gates (input, forget, output) plus a separate memory cell.",
+      "It processes text using fixed-width convolutional filters instead of recurrence.",
+      "It cannot process variable-length sequences.",
+      "It produces static word vectors without hidden states."
+    ]
+  },
+  {
+    "uid": "m2_35",
+    "module": 2,
+    "num": 35,
+    "type": 2,
+    "q": "Select TWO appropriate practices for a fair comparison of CNN, RNN and GRU sentiment models.",
+    "correct": [
+      "Use the same training and testing split across experiments.",
+      "Compare models using consistent evaluation metrics."
+    ],
+    "wrong": [
+      "Assume every model has the same computational cost.",
+      "Tune each model using the test labels.",
+      "Change the sentiment-label definitions for each model.",
+      "Report only training accuracy."
+    ]
+  },
+  {
+    "uid": "m2_36",
+    "module": 2,
+    "num": 36,
+    "type": 3,
+    "q": "For the sentence “Machine learning improves data analysis”, select THREE correct statements about contiguous word-level n-grams.",
+    "correct": [
+      "It contains five unigrams.",
+      "It contains four bigrams.",
+      "It contains three trigrams."
+    ],
+    "wrong": [
+      "It contains four trigrams.",
+      "It contains two trigrams.",
+      "It contains six unigrams.",
+      "It contains five bigrams."
+    ]
+  },
+  {
+    "uid": "m2_37",
+    "module": 2,
+    "num": 37,
+    "type": 3,
+    "q": "Select THREE appropriate applications of text analytics.",
+    "correct": [
+      "Detecting potentially similar or copied passages in documents.",
+      "Identifying customer opinions in product reviews.",
+      "Classifying news articles into predefined categories."
+    ],
+    "wrong": [
+      "Calculating IP subnet addresses.",
+      "Repairing damaged storage hardware.",
+      "Converting Celsius values to Fahrenheit.",
+      "Allocating memory to operating-system processes."
+    ]
+  },
+  {
+    "uid": "m2_38",
+    "module": 2,
+    "num": 38,
+    "type": 3,
+    "q": "How does Bag-of-Words represent a document, how does it handle word order, and how does TF-IDF weight terms?",
+    "correct": [
+      "Bag-of-Words represents a document as a vector of word counts over a vocabulary.",
+      "Bag-of-Words ignores word order and grammatical structure.",
+      "TF-IDF weights terms higher when they are frequent in a document but rare across the corpus."
+    ],
+    "wrong": [
+      "Bag-of-Words preserves exact word order using recurrent hidden states.",
+      "TF-IDF assigns the highest weight to words appearing in every document.",
+      "Bag-of-Words encodes each document as a single scalar integer.",
+      "TF-IDF removes all rare domain-specific terms automatically.",
+      "Bag-of-Words requires pretrained Transformer encoders to count words."
+    ]
+  },
+  {
+    "uid": "m2_39",
+    "module": 2,
+    "num": 39,
+    "type": 3,
+    "q": "A binary classifier produces TP = 40, TN = 45, FP = 5 and FN = 10. Select THREE correct results.",
+    "correct": [
+      "Recall = 80%.",
+      "Accuracy = 85%.",
+      "Precision = 88.89%."
+    ],
+    "wrong": [
+      "Accuracy = 90%.",
+      "Total observations = 90.",
+      "Precision = 80%.",
+      "Recall = 88.89%."
+    ]
+  },
+  {
+    "uid": "m2_40",
+    "module": 2,
+    "num": 40,
+    "type": 3,
+    "q": "Select THREE appropriate practices when comparing sentiment classifiers.",
+    "correct": [
+      "Use a confusion matrix to inspect class-wise errors.",
+      "Use the same held-out test set for all models.",
+      "Report macro-averaged precision, recall and F1-score when class balance matters."
+    ],
+    "wrong": [
+      "Choose the best model using training accuracy alone.",
+      "Change sentiment labels for each classifier.",
+      "Train directly on the test labels.",
+      "Assume all classifiers have identical computational costs."
+    ]
+  },
+  {
+    "uid": "m2_41",
+    "module": 2,
+    "num": 41,
+    "type": 3,
+    "q": "A model has class-wise F1-scores of 0.90, 0.60 and 0.75 for positive, neutral and negative sentiment. Select THREE correct conclusions.",
+    "correct": [
+      "Positive sentiment has the highest class-wise F1-score.",
+      "Neutral sentiment has the lowest class-wise F1-score.",
+      "The macro F1-score is 0.75."
+    ],
+    "wrong": [
+      "Negative sentiment has the lowest F1-score.",
+      "The macro F1-score is 0.90.",
+      "All classes perform equally.",
+      "Macro F1 is the maximum class-wise F1-score."
+    ]
+  },
+  {
+    "uid": "m2_42",
+    "module": 2,
+    "num": 42,
+    "type": 3,
+    "q": "Consider the Python code: for item in response[\"items\"]: comment = item[\"snippet\"][\"topLevelComment\"][\"snippet\"]; text = comment[\"textDisplay\"]; likes = comment[\"likeCount\"]; replies = item[\"snippet\"][\"totalReplyCount\"]. Select THREE extracted attributes.",
+    "correct": [
+      "Number of likes on the top-level comment.",
+      "Top-level comment text.",
+      "Total replies in the comment thread."
+    ],
+    "wrong": [
+      "Sentiment probability.",
+      "Video duration.",
+      "Channel subscriber count.",
+      "Total video views."
+    ]
+  },
+  {
+    "uid": "m2_43",
+    "module": 2,
+    "num": 43,
+    "type": 3,
+    "q": "A YouTube analysis stores comment text, likes, publication date, reply count and video ID. Select THREE appropriate analysis steps.",
+    "correct": [
+      "Calculate an engagement measure from likes and replies.",
+      "Check for missing values and duplicate comments before analysis.",
+      "Keep the video ID to compare comments from different videos."
+    ],
+    "wrong": [
+      "Delete the original comment text before cleaning.",
+      "Assume one API response always contains every comment.",
+      "Treat every comment as structured numerical data."
+    ]
+  },
+  {
+    "uid": "m2_44",
+    "module": 2,
+    "num": 44,
+    "type": 3,
+    "q": "What are three characteristics of traditional GloVe embeddings?",
+    "correct": [
+      "They are static, giving each word one fixed vector regardless of context.",
+      "They are learned from global word-word co-occurrence statistics.",
+      "They represent words as dense, low-dimensional continuous vectors capturing semantic similarity."
+    ],
+    "wrong": [
+      "They generate different vectors for the same word depending on sentence context.",
+      "They use bidirectional Transformer self-attention layers during inference.",
+      "They represent words as high-dimensional sparse binary vectors.",
+      "They require supervised sentiment labels during pre-training.",
+      "They tokenize text into WordPiece subwords with [CLS] and [SEP] tokens."
+    ]
+  },
+  {
+    "uid": "m2_45",
+    "module": 2,
+    "num": 45,
+    "type": 3,
+    "q": "A researcher compares the word “bank” in “She deposited money at the bank” and “They sat beside the river bank.” Select THREE correct statements.",
+    "correct": [
+      "ELMo can generate different representations of “bank” using its surrounding context.",
+      "BERT can represent the two uses differently using bidirectional context.",
+      "Traditional GloVe generally provides the same static vector for “bank” in both sentences."
+    ],
+    "wrong": [
+      "All three methods produce identical contextual representations.",
+      "BERT relies exclusively on global word-frequency counts.",
+      "GloVe uses sentence-level self-attention to distinguish the two meanings.",
+      "ELMo assigns one fixed vector to “bank” regardless of context."
+    ]
+  },
+  {
+    "uid": "m2_46",
+    "module": 2,
+    "num": 46,
+    "type": 3,
+    "q": "Select THREE correct statements about the differences among GloVe, ELMo and BERT.",
+    "correct": [
+      "ELMo uses a deep bidirectional language model.",
+      "GloVe learns from global word co-occurrence statistics.",
+      "BERT uses a Transformer encoder architecture."
+    ],
+    "wrong": [
+      "BERT is a static embedding technique equivalent to traditional Word2Vec.",
+      "ELMo is based only on a word co-occurrence matrix.",
+      "GloVe generates a new context-dependent vector for every word occurrence.",
+      "All three methods use the same training architecture."
+    ]
+  },
+  {
+    "uid": "m2_47",
+    "module": 2,
+    "num": 47,
+    "type": 3,
+    "q": "A team plans to use pretrained GloVe, ELMo and BERT features in a sentiment classifier. Select THREE reasonable considerations.",
+    "correct": [
+      "ELMo and BERT can provide context-sensitive representations.",
+      "GloVe provides static vectors that can be used as input features.",
+      "BERT generally requires more computational resources than using a small static GloVe lookup table."
+    ],
+    "wrong": [
+      "ELMo and BERT are both based on global co-occurrence matrices only.",
+      "Pretrained embeddings cannot be used in sentiment classification.",
+      "All three methods have identical memory and inference requirements.",
+      "GloVe automatically resolves every word's meaning from its sentence."
+    ]
+  },
+  {
+    "uid": "m2_48",
+    "module": 2,
+    "num": 48,
+    "type": 3,
+    "q": "Consider a Keras model with Embedding(10000, 128), GRU(64), and Dense(3, activation=\"softmax\"). Select THREE correct statements.",
+    "correct": [
+      "The GRU layer has 64 units and the output has three classes.",
+      "Each embedding vector has 128 dimensions.",
+      "The embedding vocabulary size is 10,000."
+    ],
+    "wrong": [
+      "The embedding dimension is 10,000.",
+      "The model uses a convolutional layer.",
+      "The model contains 128 GRU layers.",
+      "The output layer has 64 classes."
+    ]
+  },
+  {
+    "uid": "m2_49",
+    "module": 2,
+    "num": 49,
+    "type": 3,
+    "q": "A researcher evaluates five embedding methods with three neural architectures. Select THREE correct statements about a full comparison.",
+    "correct": [
+      "The same held-out test set should be used for all combinations.",
+      "Computational cost can be reported alongside predictive performance.",
+      "There are 15 embedding-architecture combinations."
+    ],
+    "wrong": [
+      "Training accuracy alone is sufficient to select the final model.",
+      "All models must produce identical accuracy.",
+      "Only five combinations are possible.",
+      "Testing observations should be used for model fitting."
+    ]
+  },
+  {
+    "uid": "m2_50",
+    "module": 2,
+    "num": 50,
+    "type": 3,
+    "q": "A three-class sentiment classifier produces the following results: 30 positive reviews are correctly classified, 20 neutral reviews are correctly classified, and 25 negative reviews are correctly classified. It also misclassifies 5 positive, 10 neutral and 5 negative reviews. How many reviews did the classifier classify correctly, how many did it misclassify, and how many were there in total?",
+    "correct": [
+      "75 reviews were classified correctly (30 + 20 + 25).",
+      "20 reviews were misclassified (5 + 10 + 5).",
+      "There were 95 reviews in total (75 + 20)."
+    ],
+    "wrong": [
+      "70 reviews were classified correctly.",
+      "25 reviews were misclassified.",
+      "There were 100 reviews in total.",
+      "80 reviews were classified correctly.",
+      "15 reviews were misclassified."
+    ]
+  }
+];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    const STORAGE_KEYS = {
+      BOOKMARKS: 'bd_combined_bookmarks_v1',
+      MISTAKES: 'bd_combined_mistakes_v1',
+      MODULE: 'bd_combined_active_module_v1'
+    };
+
+    const MODULE_META = {
+      '1': {
+        shortTitle: '1-модуль',
+        subtitle: '1-модуль: Big Data & Analytics (Midterm 1) • 50 сұрақ',
+        examTitle: 'Емтихан режимі — 1-модуль (Midterm 1)'
+      },
+      '2': {
+        shortTitle: '2-модуль',
+        subtitle: '2-модуль: NLP, YouTube API & Deep Learning (Midterm 2) • 50 сұрақ',
+        examTitle: 'Емтихан режимі — 2-модуль (Midterm 2)'
+      },
+      'both': {
+        shortTitle: '1 + 2 модуль',
+        subtitle: 'Екі модуль бірге (Midterm 1 + Midterm 2) • 100 сұрақ',
+        examTitle: 'Емтихан режимі — 1 + 2 модуль (Барлығы)'
+      }
+    };
+
+    // =========================================================================
+    // 2. UTILITY FUNCTIONS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(raw, shuffleOptions = true) {
+      const all = [
+        ...raw.correct.map(text => ({ text, isCorrect: true })),
+        ...raw.wrong.map(text => ({ text, isCorrect: false }))
+      ];
+      return {
+        uid: raw.uid,
+        module: raw.module,
+        num: raw.num,
+        type: raw.type,
+        q: raw.q,
+        options: shuffleOptions ? shuffleArray(all) : all
+      };
+    }
+
+    function isSelectionExactCorrect(item, selectedIndices) {
+      if (!selectedIndices || selectedIndices.length === 0) return false;
+      const correctIndices = item.options
+        .map((opt, idx) => (opt.isCorrect ? idx : -1))
+        .filter(idx => idx !== -1);
+      if (selectedIndices.length !== correctIndices.length) return false;
+      return correctIndices.every(idx => selectedIndices.includes(idx));
+    }
+
+    function renderModuleBadge(moduleNum) {
+      if (moduleNum === 1) {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-gray-100 text-[#111827] border border-[#E5E7EB]">1-модуль</span>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-[#2563EB] border border-blue-200">2-модуль</span>`;
+    }
+
+    function renderTypeBadge(type) {
+      if (type === 1) {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-[#2563EB] border border-blue-200">1 дұрыс жауап</span>`;
+      }
+      if (type === 2) {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">2 дұрыс жауапты таңдаңыз</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FFFBEB] text-[#D97706] border border-amber-200">3 дұрыс жауапты таңдаңыз</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function loadStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('localStorage error:', e);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function showModal({ title, message, confirmText = 'Растау', onConfirm }) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      confirmBtn.textContent = confirmText;
+
+      const close = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      };
+
+      confirmBtn.onclick = () => {
+        close();
+        if (onConfirm) onConfirm();
+      };
+      cancelBtn.onclick = close;
+      overlay.onclick = (e) => {
+        if (e.target === overlay) close();
+      };
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const savedModule = loadStorage(STORAGE_KEYS.MODULE, '1');
+    const state = {
+      activeModule: ['1', '2', 'both'].includes(savedModule) ? savedModule : '1',
+      activeTab: 'practice',
+      bookmarks: new Set(loadStorage(STORAGE_KEYS.BOOKMARKS, [])),
+      savedMistakes: new Set(loadStorage(STORAGE_KEYS.MISTAKES, [])),
+
+      practice: {
+        filter: 'all',
+        shuffleQuestions: false,
+        shuffleVariants: true,
+        queue: [],
+        currentIndex: 0,
+        selections: {},
+        checked: {},
+        showGrid: true
+      },
+
+      exam: {
+        phase: 'setup',
+        pool: 'all',
+        count: 25,
+        minutes: 40,
+        queue: [],
+        currentIndex: 0,
+        selections: {},
+        showGrid: true,
+        startTime: null,
+        elapsedSeconds: 0,
+        remainingSeconds: 0,
+        timerId: null,
+        reviewFilter: 'all',
+        lastMissedUids: []
+      },
+
+      mistakes: {
+        sourceLabel: 'Барлық сақталған қателер',
+        queue: [],
+        selected: [],
+        checked: false,
+        totalStarted: 0,
+        resolvedCount: 0,
+        isExamDrill: false
+      },
+
+      bank: {
+        search: '',
+        filter: 'all',
+        hideAnswers: false,
+        revealedUids: new Set()
+      }
+    };
+
+    // =========================================================================
+    // 4. MODULE POOL HELPERS & PERSISTENCE
+    // =========================================================================
+    function getModuleQuestions() {
+      if (state.activeModule === '1') return ALL_QUESTIONS.filter(q => q.module === 1);
+      if (state.activeModule === '2') return ALL_QUESTIONS.filter(q => q.module === 2);
+      return ALL_QUESTIONS;
+    }
+
+    function getModuleCounts() {
+      const qs = getModuleQuestions();
+      const uidSet = new Set(qs.map(q => q.uid));
+      return {
+        all: qs.length,
+        type1: qs.filter(q => q.type === 1).length,
+        type2: qs.filter(q => q.type === 2).length,
+        type3: qs.filter(q => q.type === 3).length,
+        multi: qs.filter(q => q.type === 2 || q.type === 3).length,
+        bookmarks: Array.from(state.bookmarks).filter(u => uidSet.has(u)).length,
+        mistakes: Array.from(state.savedMistakes).filter(u => uidSet.has(u)).length
+      };
+    }
+
+    function getActiveModuleMistakeUids() {
+      const uidSet = new Set(getModuleQuestions().map(q => q.uid));
+      return Array.from(state.savedMistakes).filter(u => uidSet.has(u));
+    }
+
+    function requestSwitchModule(mod) {
+      if (mod === state.activeModule) return;
+      if (state.exam.phase === 'running') {
+        showModal({
+          title: 'Модульді ауыстыру',
+          message: 'Қазіргі емтихан аяқталмаған. Басқа модульге ауыссаңыз, ағымдағы емтихан тоқтатылады. Жалғастырасыз ба?',
+          confirmText: 'Ауыстыру',
+          onConfirm: () => {
+            clearInterval(state.exam.timerId);
+            state.exam.timerId = null;
+            state.exam.phase = 'setup';
+            applySwitchModule(mod);
+          }
+        });
+        return;
+      }
+      applySwitchModule(mod);
+    }
+
+    function applySwitchModule(mod) {
+      state.activeModule = mod;
+      saveStorage(STORAGE_KEYS.MODULE, mod);
+      state.practice.filter = 'all';
+      initPractice();
+      if (state.exam.phase === 'results') {
+        state.exam.phase = 'setup';
+      }
+      state.mistakes.isExamDrill = false;
+      if (state.activeTab === 'mistakes') {
+        initMistakeDrill(getActiveModuleMistakeUids(), `${MODULE_META[mod].shortTitle} — сақталған қателер`, false);
+      }
+      state.bank.filter = 'all';
+      state.bank.revealedUids.clear();
+      showToast(`${MODULE_META[mod].shortTitle} таңдалды`);
+      render();
+    }
+
+    function persistMistakes() {
+      saveStorage(STORAGE_KEYS.MISTAKES, Array.from(state.savedMistakes));
+      updateMistakesBadge();
+    }
+
+    function addMistakeUid(uid) {
+      state.savedMistakes.add(uid);
+      persistMistakes();
+    }
+
+    function removeMistakeUid(uid) {
+      state.savedMistakes.delete(uid);
+      persistMistakes();
+    }
+
+    function updateMistakesBadge() {
+      const badge = document.getElementById('mistakesNavBadge');
+      const count = getActiveModuleMistakeUids().length;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function toggleBookmark(uid) {
+      if (state.bookmarks.has(uid)) {
+        state.bookmarks.delete(uid);
+        showToast('Қиын сұрақтардан алынды');
+      } else {
+        state.bookmarks.add(uid);
+        showToast('Қиын сұрақтарға сақталды ★');
+      }
+      saveStorage(STORAGE_KEYS.BOOKMARKS, Array.from(state.bookmarks));
+      render();
+    }
+
+    // =========================================================================
+    // 5. PRACTICE MODE ("ДАЙЫНДЫҚ")
+    // =========================================================================
+    function getFilteredRawQuestions(filterKey) {
+      const base = getModuleQuestions();
+      if (filterKey === 'multi') return base.filter(q => q.type === 2 || q.type === 3);
+      if (filterKey === 'type1') return base.filter(q => q.type === 1);
+      if (filterKey === 'type2') return base.filter(q => q.type === 2);
+      if (filterKey === 'type3') return base.filter(q => q.type === 3);
+      if (filterKey === 'bookmarks') return base.filter(q => state.bookmarks.has(q.uid));
+      return [...base];
+    }
+
+    function initPractice() {
+      const p = state.practice;
+      const source = getFilteredRawQuestions(p.filter);
+      const list = p.shuffleQuestions ? shuffleArray(source) : source;
+      p.queue = list.map(q => prepareQuestion(q, p.shuffleVariants));
+      p.currentIndex = 0;
+      p.selections = {};
+      p.checked = {};
+    }
+
+    function handlePracticeOptionClick(optIdx) {
+      const p = state.practice;
+      if (p.checked[p.currentIndex]) return;
+      const item = p.queue[p.currentIndex];
+      if (!item) return;
+
+      if (item.type === 1) {
+        p.selections[p.currentIndex] = [optIdx];
+        p.checked[p.currentIndex] = true;
+        if (!isSelectionExactCorrect(item, [optIdx])) {
+          addMistakeUid(item.uid);
+        }
+        render();
+      } else {
+        const curr = p.selections[p.currentIndex] ? [...p.selections[p.currentIndex]] : [];
+        const pos = curr.indexOf(optIdx);
+        if (pos >= 0) curr.splice(pos, 1);
+        else curr.push(optIdx);
+        p.selections[p.currentIndex] = curr;
+        render();
+      }
+    }
+
+    function checkPracticeMultiAnswer() {
+      const p = state.practice;
+      if (p.checked[p.currentIndex]) return;
+      const item = p.queue[p.currentIndex];
+      const sel = p.selections[p.currentIndex] || [];
+      if (sel.length === 0) {
+        showToast('Алдымен жауап нұсқаларын таңдаңыз');
+        return;
+      }
+      p.checked[p.currentIndex] = true;
+      if (!isSelectionExactCorrect(item, sel)) {
+        addMistakeUid(item.uid);
+      }
+      render();
+    }
+
+    function renderPractice() {
+      const p = state.practice;
+      const c = getModuleCounts();
+      const filters = [
+        { key: 'all', label: `Барлығы (${c.all})` },
+        { key: 'multi', label: `Тек 2–3 жауапты (${c.multi})` },
+        { key: 'type1', label: `1 жауапты (${c.type1})` },
+        { key: 'type2', label: `2 жауапты (${c.type2})` },
+        { key: 'type3', label: `3 жауапты (${c.type3})` },
+        { key: 'bookmarks', label: `Қиын сұрақтар ★ (${c.bookmarks})` }
+      ];
+
+      const checkedCount = Object.keys(p.checked).length;
+      const progressPct = p.queue.length ? Math.round((checkedCount / p.queue.length) * 100) : 0;
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap gap-2">
+              ${filters.map(f => `
+                <button type="button" onclick="setPracticeFilter('${f.key}')"
+                  class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${p.filter === f.key
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-gray-50 hover:text-[#111827]'}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5E7EB]">
+              <div class="flex flex-wrap items-center gap-4">
+                <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111827] cursor-pointer">
+                  <input type="checkbox" ${p.shuffleQuestions ? 'checked' : ''} onchange="togglePracticeShuffleQ(this.checked)"
+                    class="w-4 h-4 rounded border-[#E5E7EB] text-[#2563EB] focus:ring-[#2563EB]" />
+                  <span>Сұрақтарды араластыру</span>
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111827] cursor-pointer">
+                  <input type="checkbox" ${p.shuffleVariants ? 'checked' : ''} onchange="togglePracticeShuffleV(this.checked)"
+                    class="w-4 h-4 rounded border-[#E5E7EB] text-[#2563EB] focus:ring-[#2563EB]" />
+                  <span>Нұсқаларды араластыру</span>
+                </label>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="togglePracticeGrid()"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  ${p.showGrid ? 'Навигаторды жасыру' : 'Навигатор'}
+                </button>
+                <button type="button" onclick="initPractice(); render();"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  Қайта бастау
+                </button>
+              </div>
+            </div>
+
+            ${p.queue.length > 0 ? `
+              <div>
+                <div class="flex items-center justify-between text-xs text-[#4B5563] mb-1.5">
+                  <span>Сұрақ ${p.currentIndex + 1} / ${p.queue.length}</span>
+                  <span>Тексерілді: ${checkedCount} (${progressPct}%)</span>
+                </div>
+                <div class="h-1.5 w-full bg-[#E5E7EB] rounded-full overflow-hidden">
+                  <div class="h-full bg-[#2563EB] rounded-full transition-all duration-200" style="width: ${progressPct}%"></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${p.queue.length === 0 ? `
+            <div class="bg-white border border-[#E5E7EB] rounded-2xl p-10 text-center">
+              <p class="text-sm text-[#4B5563] mb-4">Бұл бөлімде сұрақтар жоқ. Қиын сұрақтарды ★ белгісімен сақтаңыз.</p>
+              <button type="button" onclick="setPracticeFilter('all')"
+                class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700">
+                Барлық сұрақтарға оралу
+              </button>
+            </div>
+          ` : `
+            ${renderPracticeCard()}
+            ${p.showGrid ? renderPracticeNavigator() : ''}
+          `}
+        </div>
+      `;
+    }
+
+    function renderPracticeCard() {
+      const p = state.practice;
+      const item = p.queue[p.currentIndex];
+      const selected = p.selections[p.currentIndex] || [];
+      const isChecked = !!p.checked[p.currentIndex];
+      const isCorrect = isChecked && isSelectionExactCorrect(item, selected);
+      const isBookmarked = state.bookmarks.has(item.uid);
+
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              ${renderModuleBadge(item.module)}
+              <span class="text-xs font-bold text-[#4B5563]">#${item.num}</span>
+              ${renderTypeBadge(item.type)}
+            </div>
+            <button type="button" onclick="toggleBookmark('${item.uid}')"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${isBookmarked
+                ? 'border-[#D97706] bg-[#FFFBEB] text-[#D97706]'
+                : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50'}">
+              ${isBookmarked ? '★ Қиын сұрақта' : '☆ Қиын сұраққа қосу'}
+            </button>
+          </div>
+
+          <h2 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+            ${escapeHtml(item.q)}
+          </h2>
+
+          ${item.type > 1 && !isChecked ? `
+            <div class="mb-3 text-xs font-semibold text-[#4B5563]">
+              Таңдалды: <span class="${selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'} font-bold">${selected.length} / ${item.type}</span>
+            </div>
+          ` : ''}
+
+          <div class="space-y-2.5">
+            ${item.options.map((opt, idx) => renderOptionButton({
+              opt,
+              idx,
+              type: item.type,
+              isSelected: selected.includes(idx),
+              isChecked,
+              onClickAttr: `handlePracticeOptionClick(${idx})`
+            })).join('')}
+          </div>
+
+          ${item.type > 1 && !isChecked ? `
+            <div class="mt-5">
+              <button type="button" onclick="checkPracticeMultiAnswer()"
+                class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                Жауапты тексеру
+              </button>
+            </div>
+          ` : ''}
+
+          ${isChecked ? `
+            <div class="mt-5 p-3.5 rounded-xl border text-sm font-semibold flex flex-wrap items-center justify-between gap-2 ${isCorrect
+              ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A]'
+              : 'bg-[#FEF2F2] border-[#DC2626]/40 text-[#DC2626]'}">
+              <span>${isCorrect ? '✓ Барлық дұрыс жауаптар дәл таңдалды!' : '✕ Қате. Дұрыс жауаптар жасыл түспен белгіленді.'}</span>
+              ${!isCorrect ? '<span class="text-xs px-2.5 py-1 rounded-full bg-white border border-[#DC2626]/30 text-[#DC2626]">Қатемен жұмысқа қосылды</span>' : ''}
+            </div>
+          ` : ''}
+
+          <div class="mt-6 pt-5 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+            <button type="button" onclick="practicePrev()" ${p.currentIndex === 0 ? 'disabled' : ''}
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              ← Артқа
+            </button>
+            <button type="button" onclick="practiceNext()" ${p.currentIndex === p.queue.length - 1 ? 'disabled' : ''}
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              Келесі →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOptionButton({ opt, idx, type, isSelected, isChecked, onClickAttr }) {
+      let btnCls = 'border-[#E5E7EB] bg-white hover:bg-gray-50';
+      let indicator = '';
+      let rightLabel = '';
+
+      if (!isChecked) {
+        if (isSelected) {
+          btnCls = 'border-[#2563EB] bg-blue-50/40 ring-1 ring-[#2563EB]';
+        }
+        if (type === 1) {
+          indicator = `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 border ${isSelected ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-[#4B5563] border-[#E5E7EB]'}">${LETTERS[idx]}</span>`;
+        } else {
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border ${isSelected ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-transparent border-gray-300'}">✓</span>`;
+        }
+      } else {
+        if (opt.isCorrect && isSelected) {
+          btnCls = 'border-[#16A34A] bg-[#F0FDF4] ring-1 ring-[#16A34A]';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 bg-[#16A34A] text-white">✓</span>`;
+        } else if (!opt.isCorrect && isSelected) {
+          btnCls = 'border-[#DC2626] bg-[#FEF2F2] ring-1 ring-[#DC2626]';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 bg-[#DC2626] text-white">✕</span>`;
+        } else if (opt.isCorrect && !isSelected) {
+          btnCls = 'border-2 border-[#16A34A] bg-white';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border border-[#16A34A] text-[#16A34A] bg-[#F0FDF4]">✓</span>`;
+          rightLabel = `<span class="text-xs font-bold text-[#16A34A] bg-[#F0FDF4] px-2 py-0.5 rounded-md border border-[#16A34A]/30 shrink-0">Дұрыс жауап</span>`;
+        } else {
+          btnCls = 'border-[#E5E7EB] bg-white opacity-55';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border border-[#E5E7EB] text-[#4B5563]">${LETTERS[idx]}</span>`;
+        }
+      }
+
+      return `
+        <button type="button" onclick="${onClickAttr}" ${isChecked ? 'disabled' : ''}
+          class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${btnCls}">
+          <div class="flex items-center gap-3 min-w-0">
+            ${indicator}
+            <span class="text-sm sm:text-[15px] font-medium text-[#111827] leading-snug">${escapeHtml(opt.text)}</span>
+          </div>
+          ${rightLabel}
+        </button>
+      `;
+    }
+
+    function renderPracticeNavigator() {
+      const p = state.practice;
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+          <div class="text-xs font-bold text-[#4B5563] mb-3">Сұрақтар навигаторы</div>
+          <div class="grid grid-cols-8 sm:grid-cols-12 gap-1.5">
+            ${p.queue.map((item, idx) => {
+              const isChecked = !!p.checked[idx];
+              const isCorrect = isChecked && isSelectionExactCorrect(item, p.selections[idx] || []);
+              let cls = 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50';
+              if (isChecked) {
+                cls = isCorrect
+                  ? 'bg-[#F0FDF4] text-[#16A34A] border-[#16A34A]'
+                  : 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]';
+              }
+              if (idx === p.currentIndex) cls += ' ring-2 ring-[#2563EB] ring-offset-1';
+              return `
+                <button type="button" onclick="goToPracticeIndex(${idx})"
+                  class="h-8 rounded-lg border text-xs font-bold transition-all ${cls}">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPracticeFilter(f) { state.practice.filter = f; initPractice(); render(); }
+    function togglePracticeShuffleQ(v) { state.practice.shuffleQuestions = v; initPractice(); render(); }
+    function togglePracticeShuffleV(v) { state.practice.shuffleVariants = v; initPractice(); render(); }
+    function togglePracticeGrid() { state.practice.showGrid = !state.practice.showGrid; render(); }
+    function practicePrev() { if (state.practice.currentIndex > 0) { state.practice.currentIndex--; render(); } }
+    function practiceNext() { if (state.practice.currentIndex < state.practice.queue.length - 1) { state.practice.currentIndex++; render(); } }
+    function goToPracticeIndex(i) { state.practice.currentIndex = i; render(); }
+
+    // =========================================================================
+    // 6. EXAM MODE ("ЕМТИХАН")
+    // =========================================================================
+    function buildExamQueue() {
+      const e = state.exam;
+      const base = getModuleQuestions();
+      if (e.pool === 'mixed') {
+        const p1 = shuffleArray(base.filter(q => q.type === 1)).slice(0, 10);
+        const p2 = shuffleArray(base.filter(q => q.type === 2)).slice(0, 10);
+        const p3 = shuffleArray(base.filter(q => q.type === 3)).slice(0, 10);
+        return shuffleArray([...p1, ...p2, ...p3]).map(q => prepareQuestion(q, true));
+      }
+      const poolList = getFilteredRawQuestions(e.pool);
+      const shuffled = shuffleArray(poolList);
+      const limit = e.count === 'all' ? shuffled.length : Math.min(e.count, shuffled.length);
+      return shuffled.slice(0, limit).map(q => prepareQuestion(q, true));
+    }
+
+    function startExam() {
+      const e = state.exam;
+      e.queue = buildExamQueue();
+      e.currentIndex = 0;
+      e.selections = {};
+      e.showGrid = true;
+      e.phase = 'running';
+      e.startTime = Date.now();
+      e.elapsedSeconds = 0;
+      e.remainingSeconds = e.minutes * 60;
+      e.reviewFilter = 'all';
+      e.lastMissedUids = [];
+
+      clearInterval(e.timerId);
+      e.timerId = setInterval(() => {
+        e.elapsedSeconds = Math.floor((Date.now() - e.startTime) / 1000);
+        if (e.minutes > 0) {
+          e.remainingSeconds = Math.max(0, e.minutes * 60 - e.elapsedSeconds);
+          const el = document.getElementById('examTimerDisplay');
+          if (el) {
+            el.textContent = formatTime(e.remainingSeconds);
+            if (e.remainingSeconds <= 60) el.classList.add('text-[#DC2626]');
+          }
+          if (e.remainingSeconds <= 0) finishExam(true);
+        }
+      }, 1000);
+
+      render();
+    }
+
+    function handleExamOptionClick(optIdx) {
+      const e = state.exam;
+      const item = e.queue[e.currentIndex];
+      if (!item) return;
+
+      if (item.type === 1) {
+        e.selections[e.currentIndex] = [optIdx];
+      } else {
+        const curr = e.selections[e.currentIndex] ? [...e.selections[e.currentIndex]] : [];
+        const pos = curr.indexOf(optIdx);
+        if (pos >= 0) curr.splice(pos, 1);
+        else curr.push(optIdx);
+        if (curr.length === 0) delete e.selections[e.currentIndex];
+        else e.selections[e.currentIndex] = curr;
+      }
+      render();
+    }
+
+    function requestFinishExam() {
+      const e = state.exam;
+      const answeredCount = Object.keys(e.selections).filter(k => (e.selections[k] || []).length > 0).length;
+      const unanswered = e.queue.length - answeredCount;
+      showModal({
+        title: 'Емтиханды аяқтау',
+        message: unanswered > 0
+          ? `Сізде жауап берілмеген ${unanswered} сұрақ қалды. Емтиханды аяқтап, нәтижені көргіңіз келе ме?`
+          : 'Барлық сұрақтарға жауап берілді. Емтиханды аяқтауды растайсыз ба?',
+        confirmText: 'Аяқтау',
+        onConfirm: () => finishExam(false)
+      });
+    }
+
+    function finishExam(autoSubmitted = false) {
+      const e = state.exam;
+      clearInterval(e.timerId);
+      e.timerId = null;
+      e.elapsedSeconds = e.startTime ? Math.floor((Date.now() - e.startTime) / 1000) : 0;
+      e.phase = 'results';
+
+      const missedUids = [];
+      e.queue.forEach((item, idx) => {
+        const sel = e.selections[idx] || [];
+        if (!isSelectionExactCorrect(item, sel)) {
+          missedUids.push(item.uid);
+          state.savedMistakes.add(item.uid);
+        }
+      });
+
+      e.lastMissedUids = missedUids;
+      persistMistakes();
+
+      if (autoSubmitted) showToast('Уақыт аяқталды! Емтихан автоматты түрде аяқталды.');
+      render();
+    }
+
+    function renderExam() {
+      if (state.exam.phase === 'setup') return renderExamSetup();
+      if (state.exam.phase === 'running') return renderExamRunning();
+      return renderExamResults();
+    }
+
+    function renderExamSetup() {
+      const e = state.exam;
+      const c = getModuleCounts();
+      const pools = [
+        { key: 'all', label: `Барлық сұрақтар (${c.all})` },
+        { key: 'multi', label: `Тек 2–3 жауапты (${c.multi})` },
+        { key: 'type1', label: `Тек 1 жауапты (${c.type1})` },
+        { key: 'mixed', label: 'Аралас емтихан (10+10+10)' }
+      ];
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-[#111827]">${MODULE_META[state.activeModule].examTitle}</h2>
+            <p class="text-sm text-[#4B5563] mt-1">
+              Сұрақтар базасын, санын және уақытты таңдап, нақты емтихан тапсырыңыз.
+            </p>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-[#111827] mb-2.5">Сұрақтар жинағы</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${pools.map(p => `
+                <button type="button" onclick="setExamPool('${p.key}')"
+                  class="py-3 px-4 rounded-xl text-sm font-semibold border text-left transition-colors ${e.pool === p.key
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                    : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                  ${p.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${e.pool !== 'mixed' ? `
+            <div class="mb-6">
+              <label class="block text-sm font-semibold text-[#111827] mb-2.5">Сұрақтар саны</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${[15, 25, 35, 'all'].map(cnt => `
+                  <button type="button" onclick="setExamCount(${cnt === 'all' ? `'all'` : cnt})"
+                    class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition-colors ${e.count === cnt
+                      ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                      : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                    ${cnt === 'all' ? 'Барлығы' : `${cnt} сұрақ`}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="mb-6 p-3.5 rounded-xl border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#4B5563]">
+              Аралас емтихан: <strong class="text-[#111827]">10</strong> бір жауапты + <strong class="text-[#111827]">10</strong> екі жауапты + <strong class="text-[#111827]">10</strong> үш жауапты = <strong class="text-[#111827]">30 сұрақ</strong>.
+            </div>
+          `}
+
+          <div class="mb-7">
+            <label class="block text-sm font-semibold text-[#111827] mb-2.5">Уақыт шектеуі</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${[{ m: 20, l: '20 мин' }, { m: 40, l: '40 мин' }, { m: 60, l: '60 мин' }, { m: 0, l: 'Уақытсыз' }].map(opt => `
+                <button type="button" onclick="setExamMinutes(${opt.m})"
+                  class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition-colors ${e.minutes === opt.m
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                    : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                  ${opt.l}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" onclick="startExam()"
+            class="w-full py-3.5 px-6 rounded-xl text-base font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+            Емтиханды бастау
+          </button>
+        </div>
+      `;
+    }
+
+    function renderExamRunning() {
+      const e = state.exam;
+      const item = e.queue[e.currentIndex];
+      const selected = e.selections[e.currentIndex] || [];
+      const answeredCount = Object.keys(e.selections).filter(k => (e.selections[k] || []).length > 0).length;
+      const progressPct = Math.round(((e.currentIndex + 1) / e.queue.length) * 100);
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-bold text-[#111827]">${e.currentIndex + 1} / ${e.queue.length}</span>
+                <span class="text-xs text-[#4B5563]">Жауап берілді: ${answeredCount}</span>
+                ${e.minutes > 0 ? `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#E5E7EB] text-xs font-mono font-bold text-[#111827]">
+                    ⏱ <span id="examTimerDisplay">${formatTime(e.remainingSeconds)}</span>
+                  </span>
+                ` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleExamGrid()"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  ${e.showGrid ? 'Навигаторды жасыру' : 'Навигатор'}
+                </button>
+                <button type="button" onclick="requestFinishExam()"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Емтиханды аяқтау
+                </button>
+              </div>
+            </div>
+            <div class="h-1.5 w-full bg-[#E5E7EB] rounded-full overflow-hidden">
+              <div class="h-full bg-[#2563EB] rounded-full transition-all duration-200" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                ${renderModuleBadge(item.module)}
+                ${renderTypeBadge(item.type)}
+              </div>
+              ${item.type > 1 ? `
+                <span class="text-xs font-semibold text-[#4B5563]">
+                  Таңдалды: <strong class="${selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'}">${selected.length} / ${item.type}</strong>
+                </span>
+              ` : ''}
+            </div>
+
+            <h2 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+              ${escapeHtml(item.q)}
+            </h2>
+
+            <div class="space-y-2.5">
+              ${item.options.map((opt, idx) => renderOptionButton({
+                opt,
+                idx,
+                type: item.type,
+                isSelected: selected.includes(idx),
+                isChecked: false,
+                onClickAttr: `handleExamOptionClick(${idx})`
+              })).join('')}
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+              <button type="button" onclick="examPrev()" ${e.currentIndex === 0 ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                ← Артқа
+              </button>
+              ${e.currentIndex < e.queue.length - 1 ? `
+                <button type="button" onclick="examNext()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Келесі →
+                </button>
+              ` : `
+                <button type="button" onclick="requestFinishExam()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#16A34A] hover:bg-green-700 transition-colors">
+                  Емтиханды аяқтау
+                </button>
+              `}
+            </div>
+          </div>
+
+          ${e.showGrid ? `
+            <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+              <div class="text-xs font-bold text-[#4B5563] mb-3">Сұрақтар навигаторы</div>
+              <div class="grid grid-cols-8 sm:grid-cols-12 gap-1.5">
+                ${e.queue.map((_, idx) => {
+                  const hasAns = (e.selections[idx] || []).length > 0;
+                  let cls = hasAns
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50';
+                  if (idx === e.currentIndex) cls += ' ring-2 ring-[#2563EB] ring-offset-1';
+                  return `
+                    <button type="button" onclick="goToExamIndex(${idx})"
+                      class="h-8 rounded-lg border text-xs font-bold transition-all ${cls}">
+                      ${idx + 1}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderExamResults() {
+      const e = state.exam;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+      const byType = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 } };
+
+      const reviewItems = e.queue.map((item, idx) => {
+        const sel = e.selections[idx] || [];
+        const isUnanswered = sel.length === 0;
+        const isCorrect = !isUnanswered && isSelectionExactCorrect(item, sel);
+        byType[item.type].t++;
+        if (isCorrect) {
+          correctCount++;
+          byType[item.type].c++;
+        } else if (isUnanswered) {
+          unansweredCount++;
+        } else {
+          wrongCount++;
+        }
+        return { item, idx, sel, isCorrect, isUnanswered };
+      });
+
+      const total = e.queue.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const totalMistakes = wrongCount + unansweredCount;
+
+      const filteredReview = reviewItems.filter(r => {
+        if (e.reviewFilter === 'wrong') return !r.isCorrect;
+        if (e.reviewFilter === 'correct') return r.isCorrect;
+        return true;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111827]">Нәтиже: ${pct}%</h2>
+                <p class="text-sm text-[#4B5563] mt-1">
+                  ${MODULE_META[state.activeModule].shortTitle} • Кеткен уақыт: <strong class="text-[#111827]">${formatTime(e.elapsedSeconds)}</strong>
+                </p>
+              </div>
+              <button type="button" onclick="resetExamToSetup()"
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 transition-colors">
+                Жаңа емтихан
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-5">
+              <div class="p-3.5 rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#16A34A]">${correctCount}</div>
+                <div class="text-xs font-semibold text-[#16A34A]">Дұрыс</div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#DC2626]">${wrongCount}</div>
+                <div class="text-xs font-semibold text-[#DC2626]">Қате</div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[#E5E7EB] bg-white text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#4B5563]">${unansweredCount}</div>
+                <div class="text-xs font-semibold text-[#4B5563]">Жауапсыз</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+              ${[1, 2, 3].filter(t => byType[t].t > 0).map(t => `
+                <div class="px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-white flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-medium text-[#4B5563]">${t} жауапты:</span>
+                  <span class="font-bold text-[#111827]">${byType[t].c} / ${byType[t].t}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            ${totalMistakes > 0 ? `
+              <div class="p-5 rounded-xl border-2 border-[#DC2626]/30 bg-[#FEF2F2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-base font-bold text-[#DC2626]">Қателерді бірден бекітіңіз</h3>
+                  <p class="text-xs sm:text-sm text-[#111827]/80 mt-0.5">
+                    Қате немесе жауапсыз қалған ${totalMistakes} сұрақ «Қатемен жұмыс» тізіміне сақталды.
+                  </p>
+                </div>
+                <button type="button" onclick="startExamMistakeDrill()"
+                  class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#DC2626] hover:bg-red-700 transition-colors shrink-0">
+                  Қатемен жұмыс жасау (${totalMistakes} сұрақ)
+                </button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] text-center text-sm font-bold text-[#16A34A]">
+                Керемет! Барлық сұрақтарға дұрыс жауап бердіңіз!
+              </div>
+            `}
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-lg font-bold text-[#111827]">Толық талдау</h3>
+              <div class="inline-flex rounded-xl border border-[#E5E7EB] bg-white p-1 gap-1">
+                <button type="button" onclick="setExamReviewFilter('all')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'all' ? 'bg-[#2563EB] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Барлығы (${total})
+                </button>
+                <button type="button" onclick="setExamReviewFilter('wrong')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'wrong' ? 'bg-[#DC2626] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Тек қателер (${totalMistakes})
+                </button>
+                <button type="button" onclick="setExamReviewFilter('correct')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'correct' ? 'bg-[#16A34A] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Тек дұрыстар (${correctCount})
+                </button>
+              </div>
+            </div>
+
+            ${filteredReview.map(({ item, idx, sel, isCorrect, isUnanswered }) => `
+              <div class="bg-white border ${isCorrect ? 'border-[#E5E7EB]' : 'border-[#DC2626]/40'} rounded-2xl p-5">
+                <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${isCorrect
+                    ? 'bg-[#F0FDF4] text-[#16A34A] border-[#16A34A]/30'
+                    : 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/30'}">
+                    #${idx + 1} • ${isCorrect ? 'Дұрыс' : (isUnanswered ? 'Жауапсыз' : 'Қате')}
+                  </span>
+                  ${renderModuleBadge(item.module)}
+                  ${renderTypeBadge(item.type)}
+                </div>
+                <p class="text-sm sm:text-base font-bold text-[#111827] mb-3.5">${escapeHtml(item.q)}</p>
+                <div class="space-y-2">
+                  ${item.options.map((opt, oIdx) => renderOptionButton({
+                    opt,
+                    idx: oIdx,
+                    type: item.type,
+                    isSelected: sel.includes(oIdx),
+                    isChecked: true,
+                    onClickAttr: ''
+                  })).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setExamPool(p) { state.exam.pool = p; render(); }
+    function setExamCount(c) { state.exam.count = c; render(); }
+    function setExamMinutes(m) { state.exam.minutes = m; render(); }
+    function toggleExamGrid() { state.exam.showGrid = !state.exam.showGrid; render(); }
+    function examPrev() { if (state.exam.currentIndex > 0) { state.exam.currentIndex--; render(); } }
+    function examNext() { if (state.exam.currentIndex < state.exam.queue.length - 1) { state.exam.currentIndex++; render(); } }
+    function goToExamIndex(i) { state.exam.currentIndex = i; render(); }
+    function setExamReviewFilter(f) { state.exam.reviewFilter = f; render(); }
+    function resetExamToSetup() { state.exam.phase = 'setup'; render(); }
+
+    // =========================================================================
+    // 7. MISTAKES REVIEW MODE ("ҚАТЕМЕН ЖҰМЫС")
+    // =========================================================================
+    function initMistakeDrill(uidsArray, label, isExamDrill = false) {
+      const uniqueUids = Array.from(new Set(uidsArray));
+      const rawList = ALL_QUESTIONS.filter(q => uniqueUids.includes(q.uid));
+      state.mistakes.queue = shuffleArray(rawList).map(q => prepareQuestion(q, true));
+      state.mistakes.selected = [];
+      state.mistakes.checked = false;
+      state.mistakes.sourceLabel = label;
+      state.mistakes.totalStarted = state.mistakes.queue.length;
+      state.mistakes.resolvedCount = 0;
+      state.mistakes.isExamDrill = isExamDrill;
+    }
+
+    function startExamMistakeDrill() {
+      if (!state.exam.lastMissedUids.length) return;
+      initMistakeDrill(state.exam.lastMissedUids, 'Емтихан қателері', true);
+      state.activeTab = 'mistakes';
+      render();
+    }
+
+    function openMistakesTab() {
+      state.activeTab = 'mistakes';
+      if (!state.mistakes.isExamDrill || state.mistakes.queue.length === 0) {
+        initMistakeDrill(getActiveModuleMistakeUids(), `${MODULE_META[state.activeModule].shortTitle} — сақталған қателер`, false);
+      }
+      render();
+    }
+
+    function handleMistakeOptionClick(optIdx) {
+      const m = state.mistakes;
+      if (m.checked || m.queue.length === 0) return;
+      const item = m.queue[0];
+
+      if (item.type === 1) {
+        m.selected = [optIdx];
+        m.checked = true;
+        if (isSelectionExactCorrect(item, [optIdx])) {
+          removeMistakeUid(item.uid);
+          showToast('Қате түзетілді және тізімнен алынды ✓');
+        }
+        render();
+      } else {
+        const pos = m.selected.indexOf(optIdx);
+        if (pos >= 0) m.selected.splice(pos, 1);
+        else m.selected.push(optIdx);
+        render();
+      }
+    }
+
+    function checkMistakeMultiAnswer() {
+      const m = state.mistakes;
+      if (m.checked || m.queue.length === 0) return;
+      if (m.selected.length === 0) {
+        showToast('Алдымен жауап нұсқаларын таңдаңыз');
+        return;
+      }
+      const item = m.queue[0];
+      m.checked = true;
+      if (isSelectionExactCorrect(item, m.selected)) {
+        removeMistakeUid(item.uid);
+        showToast('Қате түзетілді және тізімнен алынды ✓');
+      }
+      render();
+    }
+
+    function nextMistakeQuestion() {
+      const m = state.mistakes;
+      if (!m.checked || m.queue.length === 0) return;
+      const current = m.queue.shift();
+      const wasCorrect = isSelectionExactCorrect(current, m.selected);
+
+      if (wasCorrect) {
+        m.resolvedCount++;
+      } else {
+        const raw = ALL_QUESTIONS.find(r => r.uid === current.uid);
+        if (raw) m.queue.push(prepareQuestion(raw, true));
+      }
+      m.selected = [];
+      m.checked = false;
+      render();
+    }
+
+    function requestClearModuleMistakes() {
+      showModal({
+        title: 'Қателер тізімін тазалау',
+        message: `${MODULE_META[state.activeModule].shortTitle} бойынша сақталған қате сұрақтарды тізімнен өшіруді растайсыз ба?`,
+        confirmText: 'Тазалау',
+        onConfirm: () => {
+          const moduleUids = getActiveModuleMistakeUids();
+          moduleUids.forEach(u => state.savedMistakes.delete(u));
+          persistMistakes();
+          state.mistakes.queue = [];
+          state.mistakes.selected = [];
+          state.mistakes.checked = false;
+          state.mistakes.isExamDrill = false;
+          showToast('Қателер тізімі тазаланды');
+          render();
+        }
+      });
+    }
+
+    function renderMistakes() {
+      const m = state.mistakes;
+      const remainingSaved = getActiveModuleMistakeUids();
+      if (m.queue.length === 0) {
+        const wasDrilling = m.totalStarted > 0 && m.resolvedCount > 0;
+        return `
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-8 sm:p-12 text-center shadow-sm">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#F0FDF4] border border-[#16A34A]/30 flex items-center justify-center text-[#16A34A]">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#111827] mb-2">
+              ${wasDrilling ? 'Барлық қателер сәтті түзетілді!' : 'Қате кеткен сұрақтар жоқ'}
+            </h2>
+            <p class="text-sm text-[#4B5563] max-w-md mx-auto mb-6">
+              ${wasDrilling
+                ? `Сіз ${m.resolvedCount} сұрақтың барлығына дұрыс жауап бердіңіз.`
+                : 'Дайындық немесе Емтихан режимінде қате жіберген сұрақтарыңыз осында автоматты түрде жиналады.'}
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              ${remainingSaved.length > 0 ? `
+                <button type="button" onclick="initMistakeDrill(getActiveModuleMistakeUids(), '${MODULE_META[state.activeModule].shortTitle} — сақталған қателер', false); render();"
+                  class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#DC2626] hover:bg-red-700 transition-colors">
+                  Қалған қателер (${remainingSaved.length})
+                </button>
+              ` : ''}
+              <button type="button" onclick="switchTab('exam')"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                Емтиханға өту
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const item = m.queue[0];
+      const isCorrect = m.checked && isSelectionExactCorrect(item, m.selected);
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-[#111827]">
+                Қатемен жұмыс — ${m.queue.length} сұрақ қалды
+              </h2>
+              <p class="text-xs text-[#4B5563] mt-0.5">${escapeHtml(m.sourceLabel)} • Түзетілді: ${m.resolvedCount}</p>
+            </div>
+            <button type="button" onclick="requestClearModuleMistakes()"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] bg-white text-[#DC2626] hover:bg-[#FEF2F2] transition-colors">
+              Тізімді тазалау
+            </button>
+          </div>
+
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2">
+                ${renderModuleBadge(item.module)}
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626]/30">#${item.num}</span>
+                ${renderTypeBadge(item.type)}
+              </div>
+              ${item.type > 1 && !m.checked ? `
+                <span class="text-xs font-semibold text-[#4B5563]">
+                  Таңдалды: <strong class="${m.selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'}">${m.selected.length} / ${item.type}</strong>
+                </span>
+              ` : ''}
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+              ${escapeHtml(item.q)}
+            </h3>
+
+            <div class="space-y-2.5">
+              ${item.options.map((opt, idx) => renderOptionButton({
+                opt,
+                idx,
+                type: item.type,
+                isSelected: m.selected.includes(idx),
+                isChecked: m.checked,
+                onClickAttr: `handleMistakeOptionClick(${idx})`
+              })).join('')}
+            </div>
+
+            ${item.type > 1 && !m.checked ? `
+              <div class="mt-5">
+                <button type="button" onclick="checkMistakeMultiAnswer()"
+                  class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Жауапты тексеру
+                </button>
+              </div>
+            ` : ''}
+
+            ${m.checked ? `
+              <div class="mt-5 p-3.5 rounded-xl border text-sm font-semibold ${isCorrect
+                ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A]'
+                : 'bg-[#FEF2F2] border-[#DC2626]/40 text-[#DC2626]'}">
+                ${isCorrect
+                  ? '✓ Дұрыс! Сұрақ қателер тізімінен сәтті алынды.'
+                  : '✕ Қайтадан қате. Бұл сұрақ меңгерілгенше тізім соңында қайта беріледі.'}
+              </div>
+              <div class="mt-5 flex justify-end">
+                <button type="button" onclick="nextMistakeQuestion()"
+                  class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Келесі сұрақ →
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. QUESTION BANK ("СҰРАҚТАР БАЗАСЫ")
+    // =========================================================================
+    function getFilteredBankQuestions() {
+      const b = state.bank;
+      const q = b.search.trim().toLowerCase();
+      return getFilteredRawQuestions(b.filter).filter(item => {
+        if (!q) return true;
+        return item.q.toLowerCase().includes(q)
+          || item.correct.some(v => v.toLowerCase().includes(q))
+          || item.wrong.some(v => v.toLowerCase().includes(q));
+      });
+    }
+
+    function renderBank() {
+      const b = state.bank;
+      const c = getModuleCounts();
+      const filters = [
+        { key: 'all', label: `Барлығы (${c.all})` },
+        { key: 'type1', label: `1 жауапты (${c.type1})` },
+        { key: 'type2', label: `2 жауапты (${c.type2})` },
+        { key: 'type3', label: `3 жауапты (${c.type3})` },
+        { key: 'bookmarks', label: `Қиын сұрақтар ★ (${c.bookmarks})` }
+      ];
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-[#4B5563] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+                <input type="text" value="${escapeHtml(b.search)}" oninput="onBankSearch(this.value)"
+                  placeholder="${c.all} сұрақ ішінен іздеу..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] placeholder-[#4B5563] focus:outline-none focus:border-[#2563EB]" />
+              </div>
+              <button type="button" onclick="toggleBankHideAnswers()"
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors shrink-0 ${b.hideAnswers
+                  ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                  : 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50'}">
+                ${b.hideAnswers ? 'Жауаптарды көрсету' : 'Жауаптарды жасыру'}
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${filters.map(f => `
+                <button type="button" onclick="setBankFilter('${f.key}')"
+                  class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${b.filter === f.key
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-gray-50'}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="bankListContainer" class="space-y-3">
+            ${renderBankCards(getFilteredBankQuestions())}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBankCards(list) {
+      const b = state.bank;
+      if (list.length === 0) {
+        return `<div class="bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center text-sm text-[#4B5563]">Сұрақтар табылмады.</div>`;
+      }
+      return list.map(item => {
+        const isBookmarked = state.bookmarks.has(item.uid);
+        const showAns = !b.hideAnswers || b.revealedUids.has(item.uid);
+        const allVariants = [
+          ...item.correct.map(t => ({ text: t, isCorrect: true })),
+          ...item.wrong.map(t => ({ text: t, isCorrect: false }))
+        ];
+
+        return `
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${renderModuleBadge(item.module)}
+                  <span class="text-xs font-bold text-[#4B5563]">#${item.num}</span>
+                  ${renderTypeBadge(item.type)}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-[#111827] leading-snug">${escapeHtml(item.q)}</h3>
+              </div>
+              <button type="button" onclick="toggleBookmark('${item.uid}')" title="Қиын сұраққа сақтау"
+                class="text-lg leading-none px-2.5 py-1 rounded-lg border border-[#E5E7EB] hover:bg-gray-50 transition-colors shrink-0 ${isBookmarked ? 'text-[#D97706]' : 'text-[#4B5563]'}">
+                ${isBookmarked ? '★' : '☆'}
+              </button>
+            </div>
+
+            <div class="space-y-1.5 mt-3">
+              ${allVariants.map((v, i) => {
+                const highlight = showAns && v.isCorrect;
+                return `
+                  <div class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${highlight
+                    ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A] font-semibold'
+                    : 'bg-white border-[#E5E7EB] text-[#4B5563]'}">
+                    <span class="font-bold shrink-0">${highlight ? '✓' : LETTERS[i] + '.'}</span>
+                    <span>${escapeHtml(v.text)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${!showAns ? `
+              <div class="mt-3">
+                <button type="button" onclick="revealBankAnswer('${item.uid}')"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 transition-colors">
+                  Дұрыс жауапты көрсету
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onBankSearch(val) {
+      state.bank.search = val;
+      const el = document.getElementById('bankListContainer');
+      if (el) el.innerHTML = renderBankCards(getFilteredBankQuestions());
+    }
+    function setBankFilter(f) { state.bank.filter = f; render(); }
+    function toggleBankHideAnswers() { state.bank.hideAnswers = !state.bank.hideAnswers; state.bank.revealedUids.clear(); render(); }
+    function revealBankAnswer(uid) { state.bank.revealedUids.add(uid); render(); }
+
+    // =========================================================================
+    // 9. KEYBOARD SHORTCUTS (1–8, Enter, ArrowLeft, ArrowRight)
+    // =========================================================================
+    document.addEventListener('keydown', (ev) => {
+      if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA') return;
+      if (!document.getElementById('modalOverlay').classList.contains('hidden')) return;
+
+      const num = parseInt(ev.key, 10);
+      if (num >= 1 && num <= 8) {
+        const optIdx = num - 1;
+        if (state.activeTab === 'practice' && state.practice.queue[state.practice.currentIndex]) {
+          if (optIdx < state.practice.queue[state.practice.currentIndex].options.length) {
+            handlePracticeOptionClick(optIdx);
+          }
+        } else if (state.activeTab === 'exam' && state.exam.phase === 'running' && state.exam.queue[state.exam.currentIndex]) {
+          if (optIdx < state.exam.queue[state.exam.currentIndex].options.length) {
+            handleExamOptionClick(optIdx);
+          }
+        } else if (state.activeTab === 'mistakes' && state.mistakes.queue[0]) {
+          if (optIdx < state.mistakes.queue[0].options.length) {
+            handleMistakeOptionClick(optIdx);
+          }
+        }
+      } else if (ev.key === 'Enter') {
+        if (state.activeTab === 'practice') {
+          const p = state.practice;
+          const item = p.queue[p.currentIndex];
+          if (!item) return;
+          if (item.type > 1 && !p.checked[p.currentIndex]) checkPracticeMultiAnswer();
+          else practiceNext();
+        } else if (state.activeTab === 'exam' && state.exam.phase === 'running') {
+          examNext();
+        } else if (state.activeTab === 'mistakes' && state.mistakes.queue[0]) {
+          const m = state.mistakes;
+          if (m.queue[0].type > 1 && !m.checked) checkMistakeMultiAnswer();
+          else if (m.checked) nextMistakeQuestion();
+        }
+      } else if (ev.key === 'ArrowRight') {
+        if (state.activeTab === 'practice') practiceNext();
+        else if (state.activeTab === 'exam' && state.exam.phase === 'running') examNext();
+        else if (state.activeTab === 'mistakes' && state.mistakes.checked) nextMistakeQuestion();
+      } else if (ev.key === 'ArrowLeft') {
+        if (state.activeTab === 'practice') practicePrev();
+        else if (state.activeTab === 'exam' && state.exam.phase === 'running') examPrev();
+      }
+    });
+
+    // =========================================================================
+    // 10. NAVIGATION & MAIN RENDER
+    // =========================================================================
+    function switchTab(tab) {
+      if (tab === 'mistakes') {
+        openMistakesTab();
+        return;
+      }
+      state.activeTab = tab;
+      render();
+    }
+
+    function updateHeaderUI() {
+      document.getElementById('headerSubtitle').textContent = MODULE_META[state.activeModule].subtitle;
+
+      document.querySelectorAll('.module-btn').forEach(btn => {
+        const isActive = btn.dataset.module === state.activeModule;
+        btn.className = isActive
+          ? 'module-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap bg-[#2563EB] text-white'
+          : 'module-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap bg-white text-[#4B5563] hover:bg-gray-50 hover:text-[#111827]';
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = isActive
+          ? 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-[#2563EB] text-white'
+          : 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-white text-[#4B5563] hover:bg-gray-50 hover:text-[#111827]';
+      });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function render() {
+      updateHeaderUI();
+      updateMistakesBadge();
+      const root = document.getElementById('appRoot');
+      if (state.activeTab === 'practice') root.innerHTML = renderPractice();
+      else if (state.activeTab === 'exam') root.innerHTML = renderExam();
+      else if (state.activeTab === 'mistakes') root.innerHTML = renderMistakes();
+      else root.innerHTML = renderBank();
+    }
+
+    // Initialize
+    initPractice();
+    updateMistakesBadge();
+    render();
+  </script>
+</body>
+</html>
